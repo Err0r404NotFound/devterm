@@ -26,7 +26,7 @@ public final class Theme {
                     0xFF20242C, 0xFF2E3440, 0xFF292E39, 0xFF434C5E, 0xFF292E39, 0xFFD8DEE9, 0xFFECEFF4,
                     0xFF616E88, 0xFF81A1C1, 0xFFA3BE8C, 0xFF88C0D0, 0xFF616E88, 0xFFB48EAD,
                     0xFFA3BE8C, 0xFFEBCB8B, 0xFFBF616A, 0xFF88C0D0);
-            case "claude": return new Theme("claude", "Claude",
+            case "ember": return new Theme("ember", "Ember",
                     0xFF1F1E1D, 0xFF262624, 0xFF30302E, 0xFF3E3D39, 0xFF1A1918, 0xFFE8E6DC, 0xFFFAF9F5,
                     0xFF9C9A92, 0xFFD97757, 0xFFB5C99A, 0xFFE5B170, 0xFF7A776F, 0xFFC4A3D9,
                     0xFF8FB573, 0xFFE3B341, 0xFFE5735E, 0xFFD97757);

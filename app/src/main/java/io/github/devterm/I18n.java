@@ -29,7 +29,7 @@ public final class I18n {
         t("mode.terminal", "Terminal", "Terminal");
         t("mode.vscode", "Editor (VS Code)", "Editor (VS Code)");
         t("mode.music", "Visualizador de música", "Music visualizer");
-        t("mode.chat", "Chat con IA (estilo Claude)", "AI chat (Claude style)");
+        t("mode.chat", "Chat con IA", "AI chat");
         t("chat.new", "Nuevo chat", "New chat");
         t("chat.recent", "Recientes", "Recents");
         t("chat.reply", "Responder…", "Reply…");

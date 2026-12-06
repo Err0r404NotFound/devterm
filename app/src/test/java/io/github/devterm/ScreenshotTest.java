@@ -72,6 +72,13 @@ public class ScreenshotTest {
         }
     }
 
+    @Test public void oldClaudeThemeMigratesToEmber() {
+        assertTrue("ember".equals(Prefs.migrate("claude")));
+        android.content.Context c = RuntimeEnvironment.getApplication();
+        c.getSharedPreferences("devterm", android.content.Context.MODE_PRIVATE).edit().putString("theme", "claude").commit();
+        assertTrue("ember".equals(Prefs.load(c).theme));
+    }
+
     @Test public void scenesLoadFromAssets() {
         DreamView v = view(prefs("terminal", "github"), 1);
         assertFalse("built-in scenes", v.scenes.isEmpty());
@@ -93,14 +100,14 @@ public class ScreenshotTest {
         int[] frames = {700, 250, 120, 330, 160, 60};
         long[] seeds = {3, 3, 1, 1, 2, 4};
         for (int i = 0; i < MODES.length; i++)
-            save(render(view(prefs(MODES[i], MODES[i].equals("chat") ? "claude" : "github"), seeds[i]), 1920, 1080, frames[i]), new File(dir, "mode-" + MODES[i] + ".png"));
+            save(render(view(prefs(MODES[i], MODES[i].equals("chat") ? "ember" : "github"), seeds[i]), 1920, 1080, frames[i]), new File(dir, "mode-" + MODES[i] + ".png"));
         // every theme, in terminal and editor
         for (String t : Prefs.THEMES) {
             save(render(view(prefs("terminal", t), 3), 1920, 1080, 700), new File(dir, "theme-" + t + "-terminal.png"));
             save(render(view(prefs("vscode", t), 3), 1920, 1080, 250), new File(dir, "theme-" + t + "-vscode.png"));
         }
-        // chat mode in Spanish, Claude theme
-        Prefs chatEs = prefs("chat", "claude"); chatEs.lang = "es";
+        // chat mode in Spanish, Ember theme
+        Prefs chatEs = prefs("chat", "ember"); chatEs.lang = "es";
         save(render(view(chatEs, 2), 1920, 1080, 260), new File(dir, "mode-chat-es.png"));
         // Spanish + 12 h clock
         Prefs es = prefs("terminal", "dracula"); es.lang = "es"; es.clock24 = false;
@@ -132,7 +139,7 @@ public class ScreenshotTest {
         String out = System.getProperty("devterm.frames", "");
         if (out.isEmpty()) return;
         String[] order = {"terminal", "chat", "vscode", "music", "matrix", "htop"};
-        String[] themes = {"github", "claude", "dracula", "nord", "cmd", "monokai"};
+        String[] themes = {"github", "ember", "dracula", "nord", "cmd", "monokai"};
         int[] warm = {590, 40, 200, 60, 120, 40};
         long[] seeds = {3, 1, 3, 1, 2, 4};
         int n = 0;

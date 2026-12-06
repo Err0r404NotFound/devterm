@@ -11,7 +11,7 @@
 </p>
 
 **Turn your idle TV into a developer's battlestation.**<br>
-Code typing itself, a VS Code–style editor, a live **AI chat in the style of Claude**, a music visualizer that matches your album art, code rain and an htop dashboard —<br>
+Code typing itself, a VS Code–style editor, a live **AI chat**, a music visualizer that matches your album art, code rain and an htop dashboard —<br>
 in a ~64 KB APK with **no internet permission**, built for cheap TVs with 1–2 GB of RAM.
 
 [**⬇ Download APK**](https://github.com/Err0r404NotFound/devterm/releases/latest) ·
@@ -28,9 +28,9 @@ in a ~64 KB APK with **no internet permission**, built for cheap TVs with 1–2 
 
 ## ✨ Features
 
-- 🤖 **AI chat mode** — a conversation with Claude streams on your TV: thinking, tool calls, code blocks (offline, scripted)
+- 🤖 **AI chat mode** — a conversation with a fictional AI assistant streams on your TV: thinking, tool calls, code blocks (offline, scripted)
 - 🖥️ **6 modes** + a *Random* mode that rotates every 10 minutes
-- 🎨 **6 themes**: GitHub Dark, **Claude**, Dracula, Monokai, Nord and classic CMD
+- 🎨 **6 themes**: GitHub Dark, **Ember**, Dracula, Monokai, Nord and classic CMD
 - 🎵 **Now playing** from Spotify, YouTube Music, Deezer, Tidal… with colors sampled from the cover
 - 🎮 **Settings on the TV**, 100 % remote-friendly (D-pad), with a **live preview**
 - 🧩 **Scenes in JSON** — add your own without recompiling ([guide](docs/SCENES.md))
@@ -41,7 +41,7 @@ in a ~64 KB APK with **no internet permission**, built for cheap TVs with 1–2 
 
 ## 🖼️ Gallery
 
-| AI chat (Claude style) | Terminal |
+| AI chat | Terminal |
 |---|---|
 | ![AI chat mode](docs/screenshots/mode-chat.png) | ![Terminal mode](docs/screenshots/mode-terminal.png) |
 | **Editor (VS Code style)** | **En español** |
@@ -57,7 +57,7 @@ in a ~64 KB APK with **no internet permission**, built for cheap TVs with 1–2 
 | | Terminal | Editor |
 |---|---|---|
 | **GitHub Dark** | ![](docs/screenshots/theme-github-terminal.png) | ![](docs/screenshots/theme-github-vscode.png) |
-| **Claude** | ![](docs/screenshots/theme-claude-terminal.png) | ![](docs/screenshots/theme-claude-vscode.png) |
+| **Ember** | ![](docs/screenshots/theme-ember-terminal.png) | ![](docs/screenshots/theme-ember-vscode.png) |
 | **Dracula** | ![](docs/screenshots/theme-dracula-terminal.png) | ![](docs/screenshots/theme-dracula-vscode.png) |
 | **Monokai** | ![](docs/screenshots/theme-monokai-terminal.png) | ![](docs/screenshots/theme-monokai-vscode.png) |
 | **Nord** | ![](docs/screenshots/theme-nord-terminal.png) | ![](docs/screenshots/theme-nord-vscode.png) |
@@ -152,8 +152,8 @@ Open **DevTerm** from the apps row (or *Screensaver → DevTerm → ⚙*). Use *
 
 | Setting | Options |
 |---|---|
-| **Mode** | Terminal · Editor (VS Code) · Music visualizer · AI chat (Claude style) · Code rain · Monitor (htop) · Random |
-| **Color theme** | GitHub Dark · Claude · Dracula · Monokai · Nord · CMD |
+| **Mode** | Terminal · Editor (VS Code) · Music visualizer · AI chat · Code rain · Monitor (htop) · Random |
+| **Color theme** | GitHub Dark · Ember · Dracula · Monokai · Nord · CMD |
 | **Typing speed** | Slow · Normal · Fast · Turbo |
 | **Font size** | Small · Medium · Large · Extra large |
 | **Clock** | 24 h · 12 h |
@@ -283,6 +283,6 @@ app/src/main/java/io/github/devterm/
 
 ## 📄 License
 
-[MIT](LICENSE). Not affiliated with Anthropic, Microsoft, Visual Studio Code, GitHub, Spotify or Google; the chat mode is an offline, scripted homage made with Claude — it does not connect to any AI service; names are used only to describe the visual styles and compatible apps.
+[MIT](LICENSE). Not affiliated with Microsoft, Visual Studio Code, GitHub, Spotify or Google The chat mode is an offline, scripted simulation with a fictional assistant; it does not connect to any AI service; names are used only to describe the visual styles and compatible apps.
 
 <div align="center"><sub>Made with ☕ and <code>while (true) { type(); }</code></sub></div>

@@ -10,7 +10,7 @@ import java.util.Set;
 /** All user settings. Stored in SharedPreferences; a preview can override them through Intent extras. */
 public final class Prefs {
     public static final String[] MODES = {"terminal", "vscode", "music", "chat", "matrix", "htop", "random"};
-    public static final String[] THEMES = {"github", "claude", "dracula", "monokai", "nord", "cmd"};
+    public static final String[] THEMES = {"github", "ember", "dracula", "monokai", "nord", "cmd"};
     public static final String[] SPEEDS = {"slow", "normal", "fast", "turbo"};
     public static final String[] FONTS = {"s", "m", "l", "xl"};
     public static final String[] LANGS = {"auto", "es", "en"};
@@ -26,7 +26,7 @@ public final class Prefs {
         SharedPreferences sp = c.getSharedPreferences(FILE, Context.MODE_PRIVATE);
         Prefs p = new Prefs();
         p.mode = pick(sp.getString("mode", p.mode), MODES, p.mode);
-        p.theme = pick(sp.getString("theme", p.theme), THEMES, p.theme);
+        p.theme = pick(migrate(sp.getString("theme", p.theme)), THEMES, p.theme);
         p.speed = pick(sp.getString("speed", p.speed), SPEEDS, p.speed);
         p.font = pick(sp.getString("font", p.font), FONTS, p.font);
         p.lang = pick(sp.getString("lang", p.lang), LANGS, p.lang);
@@ -50,7 +50,7 @@ public final class Prefs {
     public Prefs withExtras(Intent i) {
         if (i == null) return this;
         if (i.hasExtra("mode")) mode = pick(i.getStringExtra("mode"), MODES, mode);
-        if (i.hasExtra("theme")) theme = pick(i.getStringExtra("theme"), THEMES, theme);
+        if (i.hasExtra("theme")) theme = pick(migrate(i.getStringExtra("theme")), THEMES, theme);
         if (i.hasExtra("speed")) speed = pick(i.getStringExtra("speed"), SPEEDS, speed);
         if (i.hasExtra("font")) font = pick(i.getStringExtra("font"), FONTS, font);
         if (i.hasExtra("lang")) lang = pick(i.getStringExtra("lang"), LANGS, lang);
@@ -82,6 +82,9 @@ public final class Prefs {
         for (int k = 0; k < all.length; k++) if (all[k].equals(cur)) i = k;
         return all[(i + dir + all.length) % all.length];
     }
+
+    /** Theme ids renamed in later versions (1.0.0 "claude" became "ember" in 1.0.1). */
+    static String migrate(String theme) { return "claude".equals(theme) ? "ember" : theme; }
 
     private static String pick(String v, String[] all, String def) {
         if (v != null) for (String a : all) if (a.equals(v)) return v;

@@ -21,7 +21,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * A conversation with an AI assistant in the style of a desktop chat app (looks best with the "Claude" theme):
+ * A conversation with an AI assistant in the style of a desktop chat app (looks best with the "Ember" theme):
  * sidebar with recent chats, the user's message typed into the composer and sent as a bubble, a "thinking"
  * indicator, tool-use chips and an answer that streams in, with code blocks.
  *
@@ -184,9 +184,9 @@ public final class ChatMode extends Mode {
         float s = v.s; Theme th = v.theme;
         v.fill.setColor(th.sidebar); c.drawRect(-20 * s, -20 * s, sideW, h + 20 * s, v.fill);
         v.fill.setColor(th.border); c.drawRect(sideW, -20 * s, sideW + 1.5f * s, h + 20 * s, v.fill);
-        spark(c, 52 * s, 62 * s, 16 * s, th.acc, v.tick * 0.02f);
+        logo(c, 52 * s, 62 * s, 16 * s, th.acc, v.tick * 0.02f);
         serif.setTextSize(30 * s); serif.setColor(th.bright); serif.setTextAlign(Paint.Align.LEFT);
-        c.drawText("Claude", 80 * s, 72 * s, serif);
+        c.drawText(NAME, 80 * s, 72 * s, serif);
 
         // "new chat" button
         RectF b = new RectF(28 * s, 112 * s, sideW - 28 * s, 164 * s);
@@ -226,18 +226,22 @@ public final class ChatMode extends Mode {
         c.drawText(v.t("chat.disclaimer"), 88 * s, py + 20 * s, v.sans);
     }
 
-    /** A soft, rounded 8-ray spark (generic, not a logo). */
-    private void spark(Canvas c, float cx, float cy, float r, int color, float rot) {
-        v.stroke(color, r * 0.32f);
-        v.fill.setStrokeCap(Paint.Cap.ROUND);
-        for (int i = 0; i < 8; i++) {
-            double a = rot + i * Math.PI / 4;
-            float len = (i % 2 == 0) ? r : r * 0.62f;
-            c.drawLine(cx + (float) Math.cos(a) * r * 0.18f, cy + (float) Math.sin(a) * r * 0.18f,
-                    cx + (float) Math.cos(a) * len, cy + (float) Math.sin(a) * len, v.fill);
+    /** Name of the fictional assistant. */
+    private static final String NAME = "Nova";
+
+    /** Neutral assistant icon: a hexagon outline with a dot that pulses (rot drives the pulse). */
+    private void logo(Canvas c, float cx, float cy, float r, int color, float rot) {
+        v.stroke(color, r * 0.2f);
+        Path p = new Path();
+        for (int i = 0; i < 6; i++) {
+            double a = Math.PI / 6 + i * Math.PI / 3;
+            float x = cx + (float) Math.cos(a) * r, y = cy + (float) Math.sin(a) * r;
+            if (i == 0) p.moveTo(x, y); else p.lineTo(x, y);
         }
-        v.fill.setStrokeCap(Paint.Cap.BUTT);
+        p.close();
+        c.drawPath(p, v.fill);
         v.fill.setStyle(Paint.Style.FILL);
+        c.drawCircle(cx, cy, r * (0.28f + 0.08f * (float) Math.sin(rot * 3)), v.fill);
     }
 
     // a laid-out piece of the conversation
@@ -339,7 +343,7 @@ public final class ChatMode extends Mode {
                 break;
             }
             case 5: { // assistant avatar row
-                spark(c, L + 14 * s, y + 18 * s, 15 * s, th.acc, phase == Phase.STREAM ? v.tick * 0.12f : 0.3f);
+                logo(c, L + 14 * s, y + 18 * s, 15 * s, th.acc, phase == Phase.STREAM ? v.tick * 0.12f : 0.3f);
                 break;
             }
             case 1: { // assistant paragraph (serif)
@@ -392,7 +396,7 @@ public final class ChatMode extends Mode {
                 break;
             }
             case 4: { // thinking
-                spark(c, L + 14 * s, y + 24 * s, 15 * s, th.acc, v.tick * 0.18f);
+                logo(c, L + 14 * s, y + 24 * s, 15 * s, th.acc, v.tick * 0.18f);
                 serif.setTextSize(body); serif.setColor(th.dim);
                 String dots = "...".substring(0, 1 + (v.tick / 4) % 3);
                 c.drawText(v.t("chat.thinking") + dots, L + 46 * s, y + 33 * s, serif);
@@ -438,7 +442,7 @@ public final class ChatMode extends Mode {
         c.drawLine(L + 33 * s, by, L + 47 * s, by, v.fill); c.drawLine(L + 40 * s, by - 7 * s, L + 40 * s, by + 7 * s, v.fill);
         v.fill.setStyle(Paint.Style.FILL);
         v.sans.setTextSize(17 * s); v.sans.setColor(th.dim); v.sans.setTextAlign(Paint.Align.RIGHT);
-        c.drawText("Claude  ⌄", R - 86 * s, by + 6 * s, v.sans);
+        c.drawText(NAME + "  ⌄", R - 86 * s, by + 6 * s, v.sans);
         v.sans.setTextAlign(Paint.Align.LEFT);
         boolean hot = typing && m != null && chars > 0;
         v.fill.setColor(hot ? th.acc : Theme.mix(th.win, th.dim, 0.35f));
