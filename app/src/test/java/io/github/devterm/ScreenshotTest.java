@@ -34,7 +34,7 @@ public class ScreenshotTest {
 
     private static Prefs prefs(String mode, String theme) {
         Prefs p = new Prefs();
-        p.mode = mode; p.theme = theme; p.demo = true; p.lang = "en";
+        p.mode = mode; p.theme = theme; p.demo = true; p.lang = System.getProperty("devterm.lang", "").isEmpty() ? "en" : System.getProperty("devterm.lang");
         p.user = "dev"; p.host = "android-tv";
         return p;
     }
@@ -152,5 +152,74 @@ public class ScreenshotTest {
                 b.recycle();
             }
         }
+    }
+
+    // ------------------------------------------------------------------ settings walkthrough video
+
+    private static android.widget.LinearLayout list(View v) {
+        if (v instanceof android.widget.ScrollView) return (android.widget.LinearLayout) ((android.widget.ScrollView) v).getChildAt(0);
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) { android.widget.LinearLayout l = list(g.getChildAt(i)); if (l != null) return l; }
+        }
+        return null;
+    }
+
+    private int shot;
+
+    private void frame(Activity a, File out, int n) throws Exception {
+        for (int k = 0; k < n; k++) {
+            View root = a.getWindow().getDecorView();
+            DreamView pv = find(root);
+            root.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY));
+            root.layout(0, 0, 1920, 1080);
+            if (pv != null) for (int i = 0; i < 2; i++) pv.advanceFrame();
+            Bitmap b = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888);
+            root.draw(new Canvas(b));
+            save(b, new File(out, String.format(java.util.Locale.US, "s%04d.png", shot++)));
+            b.recycle();
+        }
+    }
+
+    private static void focus(Activity a, int idx) {
+        android.widget.LinearLayout l = list(a.getWindow().getDecorView());
+        View v = l.getChildAt(idx);
+        v.setFocusableInTouchMode(true);
+        v.requestFocus();
+    }
+
+    private static int down(Activity a, int idx) {
+        android.widget.LinearLayout l = list(a.getWindow().getDecorView());
+        for (int i = idx + 1; i < l.getChildCount(); i++) if (l.getChildAt(i).isFocusable()) { focus(a, i); return i; }
+        return idx;
+    }
+
+    private static void key(Activity a, int code) {
+        a.dispatchKeyEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, code));
+        a.dispatchKeyEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, code));
+    }
+
+    @Test public void settingsFrames() throws Exception {
+        String out = System.getProperty("devterm.settingsframes", "");
+        if (out.isEmpty()) return;
+        File dir = new File(out);
+        android.content.Intent in = new android.content.Intent(RuntimeEnvironment.getApplication(), SettingsActivity.class)
+                .putExtra("demo", true).putExtra("lang", System.getProperty("devterm.lang", "es"));
+        Activity a = Robolectric.buildActivity(SettingsActivity.class, in).setup().get();
+        int RIGHT = android.view.KeyEvent.KEYCODE_DPAD_RIGHT;
+        int idx = 2; // "Mode" row
+        focus(a, idx);
+        frame(a, dir, 10);
+        for (int i = 0; i < 4; i++) { key(a, RIGHT); frame(a, dir, 14); }     // vscode, music, chat, matrix
+        key(a, android.view.KeyEvent.KEYCODE_DPAD_LEFT); key(a, android.view.KeyEvent.KEYCODE_DPAD_LEFT); // back to music
+        key(a, android.view.KeyEvent.KEYCODE_DPAD_LEFT); key(a, android.view.KeyEvent.KEYCODE_DPAD_LEFT); // back to terminal
+        frame(a, dir, 8);
+        idx = down(a, idx); frame(a, dir, 5);                                    // theme
+        for (int i = 0; i < 5; i++) { key(a, RIGHT); focus(a, idx); frame(a, dir, 10); } // ember, dracula, monokai, nord, cmd
+        key(a, RIGHT); key(a, RIGHT); focus(a, idx); frame(a, dir, 8);           // -> ember again
+        idx = down(a, idx); frame(a, dir, 4); key(a, RIGHT); key(a, RIGHT); frame(a, dir, 8); // speed: turbo
+        idx = down(a, idx); frame(a, dir, 4); key(a, RIGHT); key(a, RIGHT); frame(a, dir, 10); // font: extra large
+        idx = down(a, idx); frame(a, dir, 3);                                    // clock section header skipped by down()
+        key(a, RIGHT); frame(a, dir, 12);                                         // 12 h
     }
 }

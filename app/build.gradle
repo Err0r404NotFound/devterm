@@ -51,6 +51,8 @@ android {
                 // ./gradlew :app:testDebugUnitTest -Pshots=docs/screenshots  -> renders every mode/theme to PNG
                 systemProperty 'devterm.shots', project.findProperty('shots') ? rootProject.file(project.findProperty('shots')).absolutePath : ''
                 systemProperty 'devterm.frames', project.findProperty('frames') ? rootProject.file(project.findProperty('frames')).absolutePath : ''
+                systemProperty 'devterm.settingsframes', project.findProperty('settingsframes') ? rootProject.file(project.findProperty('settingsframes')).absolutePath : ''
+                systemProperty 'devterm.lang', project.findProperty('lang') ?: ''
                 maxHeapSize = '2g'
             }
         }
