@@ -6,13 +6,13 @@
   <a href="https://github.com/OWNER/REPO/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build"></a>
   <a href="https://github.com/OWNER/REPO/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/OWNER/REPO?style=for-the-badge&logo=android&logoColor=white&color=3fb950"></a>
   <img alt="minSdk 21" src="https://img.shields.io/badge/minSdk-21%20(Android%205.0)-58a6ff?style=for-the-badge&logo=androidstudio&logoColor=white">
-  <img alt="APK size" src="https://img.shields.io/badge/APK-~50%20KB-d2a8ff?style=for-the-badge">
+  <img alt="APK size" src="https://img.shields.io/badge/APK-~64%20KB-d2a8ff?style=for-the-badge">
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/github/license/OWNER/REPO?style=for-the-badge&color=ff7b72"></a>
 </p>
 
 **Turn your idle TV into a developer's battlestation.**<br>
 Code typing itself, a VS Code–style editor, a live **AI chat in the style of Claude**, a music visualizer that matches your album art, code rain and an htop dashboard —<br>
-in a ~50 KB APK with **no internet permission**, built for cheap TVs with 1–2 GB of RAM.
+in a ~64 KB APK with **no internet permission**, built for cheap TVs with 1–2 GB of RAM.
 
 [**⬇ Download APK**](https://github.com/OWNER/REPO/releases/latest) ·
 [Install](#-install) ·
@@ -238,7 +238,7 @@ DevTerm dims the screen, shifts the whole picture a few pixels every minute, kee
 </details>
 
 <details><summary><b>Is it heavy for my 1 GB TV?</b></summary>
-The APK is ~50 KB, there are no libraries, it draws at ~12 fps with the standard <code>Canvas</code>, and the code-rain mode uses a single half-resolution buffer (4 MB at 1080p).
+The APK is ~64 KB, there are no libraries, it draws at ~12 fps with the standard <code>Canvas</code>, and the code-rain mode uses a single half-resolution buffer (4 MB at 1080p).
 </details>
 
 <details><summary><b>Can I see my real projects?</b></summary>
@@ -251,9 +251,12 @@ Check <code>adb shell settings get secure screensaver_components</code>, and mak
 
 ## 🗺️ Roadmap
 
+- [ ] **Messages mode**: type your own lines (quotes, reminders, birthday wishes) in the console
+- [ ] **Custom themes in JSON** + pick your own accent color
+- [ ] Show/hide each element (clock, date, uptime, music card)
+- [ ] Themed scene packs without code: movie hacker, mission control, game server…
 - [ ] More modes: **Git graph**, **Kubernetes dashboard**, **CI pipeline**, **world clock / weather-free dashboard**
 - [ ] More themes: Catppuccin, Tokyo Night, Solarized Dark, Gruvbox
-- [ ] Custom themes from JSON
 - [ ] More languages (PT, FR, DE…)
 - [ ] Optional real system stats where Android allows it
 - [ ] Per-mode settings (minimap on/off, bars count…)

@@ -6,13 +6,13 @@
   <a href="https://github.com/OWNER/REPO/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build"></a>
   <a href="https://github.com/OWNER/REPO/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/OWNER/REPO?style=for-the-badge&logo=android&logoColor=white&color=3fb950"></a>
   <img alt="minSdk 21" src="https://img.shields.io/badge/minSdk-21%20(Android%205.0)-58a6ff?style=for-the-badge&logo=androidstudio&logoColor=white">
-  <img alt="Tamaño del APK" src="https://img.shields.io/badge/APK-~50%20KB-d2a8ff?style=for-the-badge">
+  <img alt="Tamaño del APK" src="https://img.shields.io/badge/APK-~64%20KB-d2a8ff?style=for-the-badge">
   <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/github/license/OWNER/REPO?style=for-the-badge&color=ff7b72"></a>
 </p>
 
 **Convierte tu TV en reposo en la estación de batalla de un programador.**<br>
 Código que se escribe solo, un editor estilo VS Code, un **chat con IA al estilo Claude** en vivo, un visualizador de música con los colores de la carátula, lluvia de código y un monitor tipo htop,<br>
-en un APK de unos 50 KB, **sin permiso de internet** y pensado para TVs económicas de 1 a 2 GB de RAM.
+en un APK de unos 64 KB, **sin permiso de internet** y pensado para TVs económicas de 1 a 2 GB de RAM.
 
 [**⬇ Descargar APK**](https://github.com/OWNER/REPO/releases/latest) ·
 [Instalar](#-instalación) ·
@@ -242,7 +242,7 @@ DevTerm atenúa la pantalla, desplaza toda la imagen unos píxeles cada minuto, 
 </details>
 
 <details><summary><b>¿Es pesado para mi TV de 1 GB?</b></summary>
-El APK pesa unos 50 KB, no usa librerías, dibuja a unos 12 fps con el <code>Canvas</code> estándar, y la lluvia de código usa un único búfer a media resolución (4 MB en 1080p).
+El APK pesa unos 64 KB, no usa librerías, dibuja a unos 12 fps con el <code>Canvas</code> estándar, y la lluvia de código usa un único búfer a media resolución (4 MB en 1080p).
 </details>
 
 <details><summary><b>¿Puede mostrar mis proyectos reales?</b></summary>
@@ -255,9 +255,12 @@ Revisa <code>adb shell settings get secure screensaver_components</code> y que l
 
 ## 🗺️ Roadmap
 
+- [ ] **Modo Mensajes**: escribe tus propias líneas (frases, recordatorios, saludos de cumpleaños) en la consola
+- [ ] **Temas propios en JSON** y color de acento a elección
+- [ ] Mostrar u ocultar cada elemento (reloj, fecha, uptime, tarjeta de música)
+- [ ] Paquetes de escenas temáticas sin código: hacker de película, centro de control, servidor de juegos…
 - [ ] Más modos: **grafo de Git**, **panel de Kubernetes**, **pipeline de CI**, **reloj mundial**
 - [ ] Más temas: Catppuccin, Tokyo Night, Solarized Dark, Gruvbox
-- [ ] Temas personalizados en JSON
 - [ ] Más idiomas (PT, FR, DE…)
 - [ ] Estadísticas reales del sistema donde Android lo permita
 - [ ] Ajustes por modo (minimapa sí o no, número de barras…)
