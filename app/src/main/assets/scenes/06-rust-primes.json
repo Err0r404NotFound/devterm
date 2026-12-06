@@ -1,0 +1,22 @@
+{
+  "id": "rust-primes",
+  "title": "Rust: primes benchmark",
+  "project": "pulse",
+  "script": [
+    "$ cargo new pulse && cd pulse",
+    "> Created binary (application) `pulse` package",
+    "# src/main.rs",
+    "@ use std::time::Instant;",
+    "@ ",
+    "@ fn main() {",
+    "@     let start = Instant::now();",
+    "@     let primes: Vec<u64> = (2..50_000).filter(|n| is_prime(*n)).collect();",
+    "@     println!(\"{} primes in {:?}\", primes.len(), start.elapsed());",
+    "@ }",
+    "~",
+    "$ cargo run --release",
+    "% Compiling pulse v0.1.0|18",
+    "> 5133 primes in 3.92ms",
+    "+ Finished release [optimized]"
+  ]
+}

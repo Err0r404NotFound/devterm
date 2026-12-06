@@ -1,0 +1,76 @@
+plugins { id 'com.android.application' }
+
+// Release signing comes from environment variables (CI secrets) or ~/.gradle/gradle.properties.
+// Nothing secret lives in this repository.
+def env = { String k -> System.getenv(k) ?: (project.findProperty(k) ?: null) }
+def ksPath = env('DEVTERM_KEYSTORE')
+
+android {
+    namespace 'io.github.devterm'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.devterm'
+        // 21 = Android 5.0, the first Android TV release: every Android TV / Google TV ever shipped can run it.
+        minSdk 21
+        targetSdk 35
+        versionCode 4
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword env('DEVTERM_KEYSTORE_PASSWORD')
+                keyAlias env('DEVTERM_KEY_ALIAS')
+                keyPassword env('DEVTERM_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            // Without a keystore (forks, local builds) fall back to the debug key so the build still works.
+            signingConfig ksPath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                // ./gradlew :app:testDebugUnitTest -Pshots=docs/screenshots  -> renders every mode/theme to PNG
+                systemProperty 'devterm.shots', project.findProperty('shots') ? rootProject.file(project.findProperty('shots')).absolutePath : ''
+                systemProperty 'devterm.frames', project.findProperty('frames') ? rootProject.file(project.findProperty('frames')).absolutePath : ''
+                maxHeapSize = '2g'
+            }
+        }
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi', 'GradleDependency', 'AndroidGradlePluginVersion',
+                'NewerVersionAvailable', 'SetTextI18n', 'IconLauncherShape', 'MonochromeLauncherIcon',
+                'VectorRaster', 'DataExtractionRules'
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { outputFileName = "devterm-${variant.versionName}-${variant.buildType.name}.apk" }
+    }
+}
+
+dependencies {
+    // Test-only: renders the real views to PNG for the README. Nothing here ships in the APK.
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

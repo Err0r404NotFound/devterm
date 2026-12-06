@@ -1,0 +1,31 @@
+{
+  "id": "go-worker",
+  "title": "Go worker pool",
+  "project": "queue-go",
+  "script": [
+    "$ code cmd/worker/main.go",
+    "# cmd/worker/main.go",
+    "@ package main",
+    "@ ",
+    "@ import (\"fmt\"; \"sync\")",
+    "@ ",
+    "@ func main() {",
+    "@     jobs := make(chan int, 100)",
+    "@     var wg sync.WaitGroup",
+    "@     for w := 1; w <= 4; w++ {",
+    "@         wg.Add(1)",
+    "@         go func(id int) { defer wg.Done(); for j := range jobs { fmt.Println(id, j*j) } }(w)",
+    "@     }",
+    "@     for i := 0; i < 20; i++ { jobs <- i }",
+    "@     close(jobs); wg.Wait()",
+    "@ }",
+    "~",
+    "$ go run ./cmd/worker",
+    "> 1 0",
+    "> 3 4",
+    "> 2 1",
+    "> 4 9",
+    "% processing 20 jobs|14",
+    "+ ok  queue-go  0.004s"
+  ]
+}

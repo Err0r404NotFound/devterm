@@ -1,0 +1,25 @@
+{
+  "id": "typescript-route",
+  "title": "Express route in TypeScript",
+  "project": "orbit-api",
+  "script": [
+    "$ code src/routes/users.ts",
+    "# src/routes/users.ts",
+    "@ import { Router } from 'express';",
+    "@ import { db } from '../db';",
+    "@ ",
+    "@ const router = Router();",
+    "@ ",
+    "@ router.get('/users/:id', async (req, res) => {",
+    "@   const user = await db.user.findUnique({ where: { id: req.params.id } });",
+    "@   if (!user) return res.status(404).json({ error: 'not found' });",
+    "@   return res.json(user);",
+    "@ });",
+    "@ ",
+    "@ export default router;",
+    "~",
+    "$ git add . && git commit -m \"feat: users endpoint\"",
+    "> [main 7c1e9b2] feat: users endpoint",
+    "> 1 file changed, 14 insertions(+)"
+  ]
+}

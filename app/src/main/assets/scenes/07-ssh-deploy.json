@@ -1,0 +1,16 @@
+{
+  "id": "ssh-deploy",
+  "title": "Deploy over ssh",
+  "project": "orbit-api",
+  "script": [
+    "$ ssh deploy@prod-01",
+    "> Welcome to Ubuntu 24.04 LTS",
+    "$ git pull origin main",
+    "> Fast-forward  3 files changed",
+    "$ sudo systemctl restart orbit",
+    "% Restarting services|16",
+    "$ curl -s localhost:3000/health",
+    "> {\"status\":\"ok\",\"uptime\":\"3s\"}",
+    "+ deploy complete ✓"
+  ]
+}

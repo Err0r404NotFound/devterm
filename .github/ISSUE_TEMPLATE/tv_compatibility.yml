@@ -1,0 +1,36 @@
+name: 📺 TV compatibility report
+description: Tell us if DevTerm works (or not) on your TV, so we can grow the compatibility table.
+labels: [compatibility]
+body:
+  - type: input
+    id: brand
+    attributes: { label: Brand and model, placeholder: "e.g. Hisense 55A6K" }
+    validations: { required: true }
+  - type: input
+    id: os
+    attributes: { label: OS version, placeholder: "e.g. Google TV 12 / Android TV 11 / VIDAA (not supported)" }
+    validations: { required: true }
+  - type: input
+    id: ram
+    attributes: { label: RAM (if known), placeholder: "e.g. 2 GB" }
+  - type: dropdown
+    id: menu
+    attributes:
+      label: Could you pick DevTerm in the system screensaver menu?
+      options: ["Yes, from Settings", "No, I had to use ADB", "No, it does not work even with ADB"]
+    validations: { required: true }
+  - type: dropdown
+    id: music
+    attributes:
+      label: Does the music card / visualizer show what is playing?
+      options: ["Yes", "Only after the ADB commands", "No", "Didn't try"]
+  - type: dropdown
+    id: perf
+    attributes:
+      label: Is the animation smooth?
+      options: ["Smooth", "Slightly choppy", "Very slow"]
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything special you had to do (appops, ambient mode settings, reboots…).

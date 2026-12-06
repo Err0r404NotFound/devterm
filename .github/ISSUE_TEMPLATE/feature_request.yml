@@ -1,0 +1,21 @@
+name: ✨ Feature request
+description: A new mode, theme, scene or setting.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Mockups, screenshots or references are very welcome.
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What problem does it solve or what would make it awesome?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to implement this myself

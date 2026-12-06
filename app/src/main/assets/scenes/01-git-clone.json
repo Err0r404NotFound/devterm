@@ -1,0 +1,18 @@
+{
+  "id": "git-clone",
+  "title": "git clone + npm install",
+  "project": "orbit-api",
+  "script": [
+    "$ git clone https://github.com/nebula-labs/orbit-api.git",
+    "> Cloning into 'orbit-api'...",
+    "% Receiving objects|28",
+    "% Resolving deltas|16",
+    "$ cd orbit-api && npm install",
+    "% added 412 packages|34",
+    "+ found 0 vulnerabilities",
+    "$ npm run dev",
+    "> ",
+    "> ▲ server ready on http://localhost:3000",
+    "+ ✓ compiled in 812ms"
+  ]
+}

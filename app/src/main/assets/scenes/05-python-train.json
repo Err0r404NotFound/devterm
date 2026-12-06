@@ -1,0 +1,24 @@
+{
+  "id": "python-train",
+  "title": "Training a model in Python",
+  "project": "vision-lab",
+  "script": [
+    "$ code train.py",
+    "# train.py",
+    "@ import torch",
+    "@ from model import Net",
+    "@ ",
+    "@ def train(model, loader, epochs):",
+    "@     opt = torch.optim.AdamW(model.parameters(), lr=3e-4)",
+    "@     for epoch in range(epochs):",
+    "@         for x, y in loader:",
+    "@             loss = model(x).cross_entropy(y)",
+    "@             loss.backward(); opt.step(); opt.zero_grad()",
+    "~",
+    "$ python3 train.py --epochs 3",
+    "% epoch 1/3  loss 0.842|22",
+    "% epoch 2/3  loss 0.311|22",
+    "% epoch 3/3  loss 0.127|22",
+    "+ accuracy: 97.8%  ·  model saved to ./out/net.pt"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sql-migration",
+  "title": "Database migration",
+  "project": "orbit-api",
+  "script": [
+    "$ code migrations/0042_orders.sql",
+    "# migrations/0042_orders.sql",
+    "@ -- add orders table",
+    "@ CREATE TABLE orders (",
+    "@   id         BIGSERIAL PRIMARY KEY,",
+    "@   user_id    BIGINT NOT NULL REFERENCES users(id),",
+    "@   total      NUMERIC(10,2) NOT NULL,",
+    "@   created_at TIMESTAMPTZ DEFAULT now()",
+    "@ );",
+    "@ CREATE INDEX orders_user_idx ON orders(user_id);",
+    "~",
+    "$ npx prisma migrate deploy",
+    "> 1 migration found in prisma/migrations",
+    "% Applying 0042_orders|18",
+    "+ All migrations have been successfully applied."
+  ]
+}

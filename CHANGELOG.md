@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] — 2026-12-06
+
+First public release. 🎉
+
+### Added
+- **Mode engine** with five modes: Terminal, Editor (VS Code style), Music visualizer, Code rain and Monitor (htop style), plus a Random mode that rotates every 10 minutes.
+- **Five color themes**: GitHub Dark, Dracula, Monokai, Nord and CMD.
+- **TV settings screen**, fully navigable with the D-pad, with a live preview: mode, theme, typing speed, font size, 12/24 h clock, music card, user, host, language (es/en) and per-scene toggles.
+- **Scenes as JSON** in `assets/scenes/`, plus user scenes loaded from `Android/data/io.github.devterm/files/scenes/` without recompiling.
+- Two new scenes: Go worker pool and SQL migration (nine in total).
+- **Music visualizer** with the cover, colors sampled from the artwork and a synthesized 64-band spectrum (no microphone permission).
+- Full-screen preview activity with intent extras, handy for screenshots and testing.
+- Robolectric render tests: every mode × theme at 720p, 1080p and 4K, plus automatic README screenshots and GIF frames.
+- CI (lint + tests + build) and a tag-triggered release workflow that publishes a signed APK with checksums.
+
+### Changed
+- New public package name `io.github.devterm`.
+- `minSdk` lowered from 26 to 21 so it runs on every Android TV ever released; `targetSdk`/`compileSdk` 35.
+- Layout uses a virtual 1920×1080 canvas, so it scales cleanly to 720p and 4K.
+
+[Unreleased]: https://github.com/OWNER/REPO/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/OWNER/REPO/releases/tag/v1.0.0

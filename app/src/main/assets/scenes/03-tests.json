@@ -1,0 +1,15 @@
+{
+  "id": "tests",
+  "title": "Test suite + coverage",
+  "project": "orbit-api",
+  "script": [
+    "$ npm test",
+    "> PASS  tests/auth.test.ts",
+    "> PASS  tests/users.test.ts",
+    "- WARN  tests/cache.test.ts  (slow: 1.2s)",
+    "> PASS  tests/orders.test.ts",
+    "% Running coverage|20",
+    "+ Tests: 48 passed, 48 total",
+    "+ Coverage: 94.3%"
+  ]
+}
