@@ -30,7 +30,7 @@ import static org.junit.Assert.assertTrue;
 @Config(sdk = 34, qualifiers = "w960dp-h540dp-land-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class ScreenshotTest {
-    private static final String[] MODES = {"terminal", "vscode", "music", "matrix", "htop"};
+    private static final String[] MODES = {"terminal", "vscode", "music", "chat", "matrix", "htop"};
 
     private static Prefs prefs(String mode, String theme) {
         Prefs p = new Prefs();
@@ -90,15 +90,18 @@ public class ScreenshotTest {
             return;
         }
         // one hero shot per mode
-        int[] frames = {700, 250, 120, 160, 60};
-        long[] seeds = {3, 3, 1, 2, 4};
+        int[] frames = {700, 250, 120, 330, 160, 60};
+        long[] seeds = {3, 3, 1, 1, 2, 4};
         for (int i = 0; i < MODES.length; i++)
-            save(render(view(prefs(MODES[i], "github"), seeds[i]), 1920, 1080, frames[i]), new File(dir, "mode-" + MODES[i] + ".png"));
+            save(render(view(prefs(MODES[i], MODES[i].equals("chat") ? "claude" : "github"), seeds[i]), 1920, 1080, frames[i]), new File(dir, "mode-" + MODES[i] + ".png"));
         // every theme, in terminal and editor
         for (String t : Prefs.THEMES) {
             save(render(view(prefs("terminal", t), 3), 1920, 1080, 700), new File(dir, "theme-" + t + "-terminal.png"));
             save(render(view(prefs("vscode", t), 3), 1920, 1080, 250), new File(dir, "theme-" + t + "-vscode.png"));
         }
+        // chat mode in Spanish, Claude theme
+        Prefs chatEs = prefs("chat", "claude"); chatEs.lang = "es";
+        save(render(view(chatEs, 2), 1920, 1080, 260), new File(dir, "mode-chat-es.png"));
         // Spanish + 12 h clock
         Prefs es = prefs("terminal", "dracula"); es.lang = "es"; es.clock24 = false;
         save(render(view(es, 2), 1920, 1080, 400), new File(dir, "lang-es-12h.png"));
@@ -128,16 +131,16 @@ public class ScreenshotTest {
     @Test public void gifFrames() throws Exception {
         String out = System.getProperty("devterm.frames", "");
         if (out.isEmpty()) return;
-        String[] order = {"terminal", "vscode", "music", "matrix", "htop"};
-        String[] themes = {"github", "dracula", "nord", "cmd", "monokai"};
-        int[] warm = {590, 200, 60, 120, 40};
-        long[] seeds = {3, 3, 1, 2, 4};
+        String[] order = {"terminal", "chat", "vscode", "music", "matrix", "htop"};
+        String[] themes = {"github", "claude", "dracula", "nord", "cmd", "monokai"};
+        int[] warm = {590, 40, 200, 60, 120, 40};
+        long[] seeds = {3, 1, 3, 1, 2, 4};
         int n = 0;
         for (int i = 0; i < order.length; i++) {
             DreamView v = view(prefs(order[i], themes[i]), seeds[i]);
             render(v, 1280, 720, warm[i]);
             for (int f = 0; f < 36; f++) {
-                Bitmap b = render(v, 1280, 720, order[i].equals("music") || order[i].equals("matrix") ? 1 : 2);
+                Bitmap b = render(v, 1280, 720, order[i].equals("music") || order[i].equals("matrix") ? 1 : order[i].equals("chat") ? 4 : 2);
                 save(b, new File(out, String.format(java.util.Locale.US, "f%04d.png", n++)));
                 b.recycle();
             }

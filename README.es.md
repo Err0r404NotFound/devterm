@@ -11,7 +11,7 @@
 </p>
 
 **Convierte tu TV en reposo en la estación de batalla de un programador.**<br>
-Código que se escribe solo, un editor estilo VS Code, un visualizador de música con los colores de la carátula, lluvia de código y un monitor tipo htop,<br>
+Código que se escribe solo, un editor estilo VS Code, un **chat con IA al estilo Claude** en vivo, un visualizador de música con los colores de la carátula, lluvia de código y un monitor tipo htop,<br>
 en un APK de unos 50 KB, **sin permiso de internet** y pensado para TVs económicas de 1 a 2 GB de RAM.
 
 [**⬇ Descargar APK**](https://github.com/OWNER/REPO/releases/latest) ·
@@ -28,8 +28,9 @@ en un APK de unos 50 KB, **sin permiso de internet** y pensado para TVs económi
 
 ## ✨ Funciones
 
-- 🖥️ **5 modos** más uno *Aleatorio* que rota cada 10 minutos
-- 🎨 **5 temas**: GitHub Dark, Dracula, Monokai, Nord y CMD clásico
+- 🤖 **Modo chat con IA**: una conversación con Claude se escribe en tu TV, con "pensando", herramientas y bloques de código (offline y guionizada)
+- 🖥️ **6 modos** más uno *Aleatorio* que rota cada 10 minutos
+- 🎨 **6 temas**: GitHub Dark, **Claude**, Dracula, Monokai, Nord y CMD clásico
 - 🎵 **Reproduciendo ahora** de Spotify, YouTube Music, Deezer, Tidal… con colores sacados de la carátula
 - 🎮 **Ajustes en la TV**, 100 % con el control remoto (D-pad) y con **vista previa en vivo**
 - 🧩 **Escenas en JSON**: agrega las tuyas sin recompilar ([guía](docs/SCENES.md))
@@ -40,9 +41,11 @@ en un APK de unos 50 KB, **sin permiso de internet** y pensado para TVs económi
 
 ## 🖼️ Galería
 
-| Terminal | Editor (estilo VS Code) |
+| Chat con IA (estilo Claude) | Terminal |
 |---|---|
-| ![Modo terminal](docs/screenshots/mode-terminal.png) | ![Modo editor](docs/screenshots/mode-vscode.png) |
+| ![Chat con IA](docs/screenshots/mode-chat-es.png) | ![Modo terminal](docs/screenshots/mode-terminal.png) |
+| **Editor (estilo VS Code)** | **Chat en inglés** |
+| ![Modo editor](docs/screenshots/mode-vscode.png) | ![Chat en inglés](docs/screenshots/mode-chat.png) |
 | **Visualizador de música** | **Lluvia de código** |
 | ![Visualizador de música](docs/screenshots/mode-music.png) | ![Lluvia de código](docs/screenshots/mode-matrix.png) |
 | **Monitor (estilo htop)** | **Ajustes con vista previa** |
@@ -54,6 +57,7 @@ en un APK de unos 50 KB, **sin permiso de internet** y pensado para TVs económi
 | | Terminal | Editor |
 |---|---|---|
 | **GitHub Dark** | ![](docs/screenshots/theme-github-terminal.png) | ![](docs/screenshots/theme-github-vscode.png) |
+| **Claude** | ![](docs/screenshots/theme-claude-terminal.png) | ![](docs/screenshots/theme-claude-vscode.png) |
 | **Dracula** | ![](docs/screenshots/theme-dracula-terminal.png) | ![](docs/screenshots/theme-dracula-vscode.png) |
 | **Monokai** | ![](docs/screenshots/theme-monokai-terminal.png) | ![](docs/screenshots/theme-monokai-vscode.png) |
 | **Nord** | ![](docs/screenshots/theme-nord-terminal.png) | ![](docs/screenshots/theme-nord-vscode.png) |
@@ -152,8 +156,8 @@ Abre **DevTerm** desde la fila de apps (o *Protector de pantalla → DevTerm →
 
 | Ajuste | Opciones |
 |---|---|
-| **Modo** | Terminal · Editor (VS Code) · Visualizador de música · Lluvia de código · Monitor (htop) · Aleatorio |
-| **Tema de color** | GitHub Dark · Dracula · Monokai · Nord · CMD |
+| **Modo** | Terminal · Editor (VS Code) · Visualizador de música · Chat con IA (estilo Claude) · Lluvia de código · Monitor (htop) · Aleatorio |
+| **Tema de color** | GitHub Dark · Claude · Dracula · Monokai · Nord · CMD |
 | **Velocidad de escritura** | Lenta · Normal · Rápida · Turbo |
 | **Tamaño de fuente** | Pequeña · Mediana · Grande · Muy grande |
 | **Reloj** | 24 h · 12 h |
@@ -196,7 +200,7 @@ Súbela a la TV sin recompilar:
 adb push hola-kotlin.json /sdcard/Android/data/io.github.devterm/files/scenes/
 ```
 
-➡️ Referencia completa: **[docs/SCENES.md](docs/SCENES.md)**. Las escenas integradas están en [`app/src/main/assets/scenes/`](app/src/main/assets/scenes). ¡Se aceptan PR!
+➡️ Referencia completa (incluye las **conversaciones del chat**): **[docs/SCENES.md](docs/SCENES.md)**. Las escenas integradas están en [`app/src/main/assets/scenes/`](app/src/main/assets/scenes). ¡Se aceptan PR!
 
 ## 📺 Compatibilidad
 
@@ -268,6 +272,6 @@ Respeta el [Código de Conducta](CODE_OF_CONDUCT.md). Para temas de seguridad, m
 
 ## 📄 Licencia
 
-[MIT](LICENSE). Sin relación con Microsoft, Visual Studio Code, GitHub, Spotify ni Google; los nombres solo describen estilos visuales y apps compatibles.
+[MIT](LICENSE). Sin relación con Anthropic, Microsoft, Visual Studio Code, GitHub, Spotify ni Google; el modo chat es un homenaje offline y guionizado hecho con Claude, que no se conecta a ningún servicio de IA; los nombres solo describen estilos visuales y apps compatibles.
 
 <div align="center"><sub>Hecho con ☕ y <code>while (true) { type(); }</code></sub></div>

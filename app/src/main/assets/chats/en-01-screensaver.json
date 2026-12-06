@@ -1,0 +1,30 @@
+{
+  "title": "A screensaver for my TV",
+  "lang": "en",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Can my Google TV show code typing itself when it's idle?"
+    },
+    {
+      "role": "assistant",
+      "text": "Absolutely! On Android TV a screensaver is a **DreamService**: a service the system starts when the TV goes idle. The plan:\n- A `DreamService` that shows a full-screen view.\n- A custom view that draws the console with plain `Canvas`, no libraries.\n- A scene script that gets typed out character by character.\nLet's start with the service:"
+    },
+    {
+      "role": "tool",
+      "text": "Creating TermDream.java"
+    },
+    {
+      "role": "assistant",
+      "text": "```java\npublic class TermDream extends DreamService {\n    @Override public void onAttachedToWindow() {\n        super.onAttachedToWindow();\n        setInteractive(false);\n        setFullscreen(true);\n        setContentView(new DreamView(this));\n    }\n}\n```\nThat's enough for the system to offer it as a screensaver. Google TV hides the menu, so we'll enable it over ADB."
+    },
+    {
+      "role": "user",
+      "text": "Nice. What about burn-in?"
+    },
+    {
+      "role": "assistant",
+      "text": "Great question. Three simple tricks:\n- Shift the whole picture a few pixels every minute.\n- Dim the screen with `setScreenBright(false)`.\n- Keep things moving: text being typed already helps a lot.\nThat way the console can run for hours without leaving marks. 🖥️"
+    }
+  ]
+}

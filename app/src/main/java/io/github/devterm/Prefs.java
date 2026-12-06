@@ -9,8 +9,8 @@ import java.util.Set;
 
 /** All user settings. Stored in SharedPreferences; a preview can override them through Intent extras. */
 public final class Prefs {
-    public static final String[] MODES = {"terminal", "vscode", "music", "matrix", "htop", "random"};
-    public static final String[] THEMES = {"github", "dracula", "monokai", "nord", "cmd"};
+    public static final String[] MODES = {"terminal", "vscode", "music", "chat", "matrix", "htop", "random"};
+    public static final String[] THEMES = {"github", "claude", "dracula", "monokai", "nord", "cmd"};
     public static final String[] SPEEDS = {"slow", "normal", "fast", "turbo"};
     public static final String[] FONTS = {"s", "m", "l", "xl"};
     public static final String[] LANGS = {"auto", "es", "en"};

@@ -11,7 +11,7 @@
 </p>
 
 **Turn your idle TV into a developer's battlestation.**<br>
-Code typing itself, a VS Code–style editor, a music visualizer that matches your album art, code rain and an htop dashboard —<br>
+Code typing itself, a VS Code–style editor, a live **AI chat in the style of Claude**, a music visualizer that matches your album art, code rain and an htop dashboard —<br>
 in a ~50 KB APK with **no internet permission**, built for cheap TVs with 1–2 GB of RAM.
 
 [**⬇ Download APK**](https://github.com/OWNER/REPO/releases/latest) ·
@@ -28,8 +28,9 @@ in a ~50 KB APK with **no internet permission**, built for cheap TVs with 1–2 
 
 ## ✨ Features
 
-- 🖥️ **5 modes** + a *Random* mode that rotates every 10 minutes
-- 🎨 **5 themes**: GitHub Dark, Dracula, Monokai, Nord and classic CMD
+- 🤖 **AI chat mode** — a conversation with Claude streams on your TV: thinking, tool calls, code blocks (offline, scripted)
+- 🖥️ **6 modes** + a *Random* mode that rotates every 10 minutes
+- 🎨 **6 themes**: GitHub Dark, **Claude**, Dracula, Monokai, Nord and classic CMD
 - 🎵 **Now playing** from Spotify, YouTube Music, Deezer, Tidal… with colors sampled from the cover
 - 🎮 **Settings on the TV**, 100 % remote-friendly (D-pad), with a **live preview**
 - 🧩 **Scenes in JSON** — add your own without recompiling ([guide](docs/SCENES.md))
@@ -40,9 +41,11 @@ in a ~50 KB APK with **no internet permission**, built for cheap TVs with 1–2 
 
 ## 🖼️ Gallery
 
-| Terminal | Editor (VS Code style) |
+| AI chat (Claude style) | Terminal |
 |---|---|
-| ![Terminal mode](docs/screenshots/mode-terminal.png) | ![Editor mode](docs/screenshots/mode-vscode.png) |
+| ![AI chat mode](docs/screenshots/mode-chat.png) | ![Terminal mode](docs/screenshots/mode-terminal.png) |
+| **Editor (VS Code style)** | **En español** |
+| ![Editor mode](docs/screenshots/mode-vscode.png) | ![Chat in Spanish](docs/screenshots/mode-chat-es.png) |
 | **Music visualizer** | **Code rain** |
 | ![Music visualizer mode](docs/screenshots/mode-music.png) | ![Code rain mode](docs/screenshots/mode-matrix.png) |
 | **Monitor (htop style)** | **Settings with live preview** |
@@ -54,6 +57,7 @@ in a ~50 KB APK with **no internet permission**, built for cheap TVs with 1–2 
 | | Terminal | Editor |
 |---|---|---|
 | **GitHub Dark** | ![](docs/screenshots/theme-github-terminal.png) | ![](docs/screenshots/theme-github-vscode.png) |
+| **Claude** | ![](docs/screenshots/theme-claude-terminal.png) | ![](docs/screenshots/theme-claude-vscode.png) |
 | **Dracula** | ![](docs/screenshots/theme-dracula-terminal.png) | ![](docs/screenshots/theme-dracula-vscode.png) |
 | **Monokai** | ![](docs/screenshots/theme-monokai-terminal.png) | ![](docs/screenshots/theme-monokai-vscode.png) |
 | **Nord** | ![](docs/screenshots/theme-nord-terminal.png) | ![](docs/screenshots/theme-nord-vscode.png) |
@@ -148,8 +152,8 @@ Open **DevTerm** from the apps row (or *Screensaver → DevTerm → ⚙*). Use *
 
 | Setting | Options |
 |---|---|
-| **Mode** | Terminal · Editor (VS Code) · Music visualizer · Code rain · Monitor (htop) · Random |
-| **Color theme** | GitHub Dark · Dracula · Monokai · Nord · CMD |
+| **Mode** | Terminal · Editor (VS Code) · Music visualizer · AI chat (Claude style) · Code rain · Monitor (htop) · Random |
+| **Color theme** | GitHub Dark · Claude · Dracula · Monokai · Nord · CMD |
 | **Typing speed** | Slow · Normal · Fast · Turbo |
 | **Font size** | Small · Medium · Large · Extra large |
 | **Clock** | 24 h · 12 h |
@@ -192,7 +196,7 @@ Push it to the TV without recompiling:
 adb push hello-kotlin.json /sdcard/Android/data/io.github.devterm/files/scenes/
 ```
 
-➡️ Full reference: **[docs/SCENES.md](docs/SCENES.md)**. Built-in scenes live in [`app/src/main/assets/scenes/`](app/src/main/assets/scenes) — PRs welcome!
+➡️ Full reference (including **AI chat conversations**): **[docs/SCENES.md](docs/SCENES.md)**. Built-in scenes live in [`app/src/main/assets/scenes/`](app/src/main/assets/scenes) — PRs welcome!
 
 ## 📺 Compatibility
 
@@ -266,7 +270,7 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues → [SE
 app/src/main/java/io/github/devterm/
 ├── TermDream.java        DreamService entry point
 ├── DreamView.java        frame loop, burn-in drift, shared drawing helpers
-├── modes/                Terminal · VsCode · Music · Matrix · Htop (extend Mode)
+├── modes/                Terminal · VsCode · Chat · Music · Matrix · Htop (extend Mode)
 ├── ScriptPlayer.java     plays JSON scenes line by line
 ├── Scene.java            loads scenes from assets + user folder
 ├── NowPlaying.java       media session reader + cover colors
@@ -276,6 +280,6 @@ app/src/main/java/io/github/devterm/
 
 ## 📄 License
 
-[MIT](LICENSE). Not affiliated with Microsoft, Visual Studio Code, GitHub, Spotify or Google; names are used only to describe the visual styles and compatible apps.
+[MIT](LICENSE). Not affiliated with Anthropic, Microsoft, Visual Studio Code, GitHub, Spotify or Google; the chat mode is an offline, scripted homage made with Claude — it does not connect to any AI service; names are used only to describe the visual styles and compatible apps.
 
 <div align="center"><sub>Made with ☕ and <code>while (true) { type(); }</code></sub></div>

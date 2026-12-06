@@ -1,0 +1,30 @@
+{
+  "title": "Consulta SQL lenta",
+  "lang": "es",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Esta consulta tarda 4 segundos: SELECT * FROM orders WHERE user_id = 42 ORDER BY created_at DESC LIMIT 20"
+    },
+    {
+      "role": "tool",
+      "text": "Ejecutando EXPLAIN ANALYZE"
+    },
+    {
+      "role": "assistant",
+      "text": "El plan muestra un **Seq Scan** sobre 2 millones de filas: no hay índice que cubra el filtro y el orden. Un índice compuesto lo resuelve:"
+    },
+    {
+      "role": "assistant",
+      "text": "```sql\nCREATE INDEX CONCURRENTLY orders_user_created_idx\n  ON orders (user_id, created_at DESC);\n```\nCon `CONCURRENTLY` no bloqueas la tabla mientras se crea."
+    },
+    {
+      "role": "tool",
+      "text": "Ejecutando EXPLAIN ANALYZE"
+    },
+    {
+      "role": "assistant",
+      "text": "Ahora usa un **Index Scan** y tarda 0,8 ms. 🚀 De paso, cambia `SELECT *` por las columnas que realmente usas y ahorrarás memoria."
+    }
+  ]
+}

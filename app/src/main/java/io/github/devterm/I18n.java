@@ -29,6 +29,13 @@ public final class I18n {
         t("mode.terminal", "Terminal", "Terminal");
         t("mode.vscode", "Editor (VS Code)", "Editor (VS Code)");
         t("mode.music", "Visualizador de música", "Music visualizer");
+        t("mode.chat", "Chat con IA (estilo Claude)", "AI chat (Claude style)");
+        t("chat.new", "Nuevo chat", "New chat");
+        t("chat.recent", "Recientes", "Recents");
+        t("chat.reply", "Responder…", "Reply…");
+        t("chat.thinking", "Pensando", "Thinking");
+        t("chat.copy", "Copiar", "Copy");
+        t("chat.disclaimer", "Simulación offline · sin internet", "Offline simulation · no internet");
         t("mode.matrix", "Lluvia de código", "Code rain");
         t("mode.htop", "Monitor (htop)", "Monitor (htop)");
         t("mode.random", "Aleatorio (rota cada 10 min)", "Random (rotates every 10 min)");

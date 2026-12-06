@@ -1,0 +1,30 @@
+{
+  "title": "Protector de pantalla para mi TV",
+  "lang": "es",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Quiero que mi TV muestre código escribiéndose solo cuando nadie la usa. ¿Se puede en Google TV?"
+    },
+    {
+      "role": "assistant",
+      "text": "¡Claro que se puede! En Android TV los protectores de pantalla son un **DreamService**: un servicio que el sistema arranca cuando la TV queda inactiva. La idea sería:\n- Un `DreamService` que muestre una vista a pantalla completa.\n- Una vista propia que dibuje la consola con `Canvas`, sin librerías.\n- Un guion de escenas que se vaya \"tecleando\" letra por letra.\nEmpecemos por el servicio:"
+    },
+    {
+      "role": "tool",
+      "text": "Creando TermDream.java"
+    },
+    {
+      "role": "assistant",
+      "text": "```java\npublic class TermDream extends DreamService {\n    @Override public void onAttachedToWindow() {\n        super.onAttachedToWindow();\n        setInteractive(false);\n        setFullscreen(true);\n        setContentView(new DreamView(this));\n    }\n}\n```\nCon eso el sistema ya puede elegirlo como protector. Google TV esconde el menú, así que lo activamos por ADB."
+    },
+    {
+      "role": "user",
+      "text": "Perfecto. ¿Y que no me queme la pantalla?"
+    },
+    {
+      "role": "assistant",
+      "text": "Buena pregunta. Tres trucos sencillos:\n- Desplazar toda la imagen unos píxeles cada minuto.\n- Atenuar la pantalla con `setScreenBright(false)`.\n- Mantener el contenido en movimiento: el texto que se escribe ya ayuda mucho.\nAsí la consola puede quedarse horas sin dejar marcas. 🖥️"
+    }
+  ]
+}

@@ -10,8 +10,10 @@ All notable changes to this project are documented here. The format follows
 First public release. 🎉
 
 ### Added
-- **Mode engine** with five modes: Terminal, Editor (VS Code style), Music visualizer, Code rain and Monitor (htop style), plus a Random mode that rotates every 10 minutes.
-- **Five color themes**: GitHub Dark, Dracula, Monokai, Nord and CMD.
+- **AI chat mode (Claude style)**: sidebar with recent chats, the question typed into the composer, "thinking", tool-use chips and a streamed answer with code blocks. Six built-in conversations (es/en), more via JSON.
+- **Claude theme**: warm dark palette with a terracotta accent.
+- **Mode engine** with six modes: Terminal, Editor (VS Code style), AI chat, Music visualizer, Code rain and Monitor (htop style), plus a Random mode that rotates every 10 minutes.
+- **Six color themes**: GitHub Dark, Claude, Dracula, Monokai, Nord and CMD.
 - **TV settings screen**, fully navigable with the D-pad, with a live preview: mode, theme, typing speed, font size, 12/24 h clock, music card, user, host, language (es/en) and per-scene toggles.
 - **Scenes as JSON** in `assets/scenes/`, plus user scenes loaded from `Android/data/io.github.devterm/files/scenes/` without recompiling.
 - Two new scenes: Go worker pool and SQL migration (nine in total).

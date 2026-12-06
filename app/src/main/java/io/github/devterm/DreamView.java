@@ -8,6 +8,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.SystemClock;
 import android.view.View;
+import io.github.devterm.modes.ChatMode;
 import io.github.devterm.modes.HtopMode;
 import io.github.devterm.modes.MatrixMode;
 import io.github.devterm.modes.Mode;
@@ -91,7 +92,7 @@ public final class DreamView extends View {
     private void pickMode() {
         String id = prefs.mode;
         if ("random".equals(id)) {
-            List<String> pool = new ArrayList<>(Arrays.asList("terminal", "vscode", "matrix", "htop"));
+            List<String> pool = new ArrayList<>(Arrays.asList("terminal", "vscode", "chat", "matrix", "htop"));
             if (np.title != null && np.playing) pool.add("music");
             id = pool.get(rotation++ % pool.size());
         }
@@ -101,6 +102,7 @@ public final class DreamView extends View {
         switch (id) {
             case "vscode": mode = new VsCodeMode(this); break;
             case "music": mode = new MusicMode(this); break;
+            case "chat": mode = new ChatMode(this); break;
             case "matrix": mode = new MatrixMode(this); break;
             case "htop": mode = new HtopMode(this); break;
             default: mode = new TerminalMode(this);
