@@ -27,5 +27,5 @@ First public release. 🎉
 - `minSdk` lowered from 26 to 21 so it runs on every Android TV ever released; `targetSdk`/`compileSdk` 35.
 - Layout uses a virtual 1920×1080 canvas, so it scales cleanly to 720p and 4K.
 
-[Unreleased]: https://github.com/OWNER/REPO/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/OWNER/REPO/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Err0r404NotFound/devterm/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Err0r404NotFound/devterm/releases/tag/v1.0.0

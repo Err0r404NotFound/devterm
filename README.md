@@ -3,18 +3,18 @@
 <img src="docs/banner.png" alt="DevTerm — a hacker screensaver for Android TV and Google TV" width="100%">
 
 <p>
-  <a href="https://github.com/OWNER/REPO/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build"></a>
-  <a href="https://github.com/OWNER/REPO/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/OWNER/REPO?style=for-the-badge&logo=android&logoColor=white&color=3fb950"></a>
+  <a href="https://github.com/Err0r404NotFound/devterm/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/Err0r404NotFound/devterm/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build"></a>
+  <a href="https://github.com/Err0r404NotFound/devterm/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Err0r404NotFound/devterm?style=for-the-badge&logo=android&logoColor=white&color=3fb950"></a>
   <img alt="minSdk 21" src="https://img.shields.io/badge/minSdk-21%20(Android%205.0)-58a6ff?style=for-the-badge&logo=androidstudio&logoColor=white">
   <img alt="APK size" src="https://img.shields.io/badge/APK-~64%20KB-d2a8ff?style=for-the-badge">
-  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/github/license/OWNER/REPO?style=for-the-badge&color=ff7b72"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/github/license/Err0r404NotFound/devterm?style=for-the-badge&color=ff7b72"></a>
 </p>
 
 **Turn your idle TV into a developer's battlestation.**<br>
 Code typing itself, a VS Code–style editor, a live **AI chat in the style of Claude**, a music visualizer that matches your album art, code rain and an htop dashboard —<br>
 in a ~64 KB APK with **no internet permission**, built for cheap TVs with 1–2 GB of RAM.
 
-[**⬇ Download APK**](https://github.com/OWNER/REPO/releases/latest) ·
+[**⬇ Download APK**](https://github.com/Err0r404NotFound/devterm/releases/latest) ·
 [Install](#-install) ·
 [Customize](#-customize) ·
 [Write scenes](docs/SCENES.md) ·
@@ -72,7 +72,7 @@ in a ~64 KB APK with **no internet permission**, built for cheap TVs with 1–2 
 
 ### Option A — APK from Releases (easiest)
 
-1. Download `devterm-vX.Y.Z.apk` from [**Releases**](https://github.com/OWNER/REPO/releases/latest).
+1. Download `devterm-vX.Y.Z.apk` from [**Releases**](https://github.com/Err0r404NotFound/devterm/releases/latest).
 2. Copy it to the TV (USB stick, or an app like *Send Files to TV* / *Downloader*) and install it.
    You may need to allow *Install unknown apps* for your file manager.
 3. Open **DevTerm** from the apps row → **Set as screensaver**.
@@ -140,7 +140,7 @@ adb uninstall io.github.devterm
 Requirements: **JDK 17** and the **Android SDK** (platform 35).
 
 ```bash
-git clone https://github.com/OWNER/REPO.git && cd REPO
+git clone https://github.com/Err0r404NotFound/devterm.git && cd devterm
 ./gradlew assembleRelease        # → app/build/outputs/apk/release/devterm-1.0.0-release.apk
 ```
 
@@ -215,7 +215,7 @@ DevTerm is a standard Android [`DreamService`](https://developer.android.com/ref
 | **Amazon Fire TV** | ⚪ Untested | Fire OS replaces the screensaver system; unlikely to work |
 | Samsung (Tizen), LG (webOS), Roku | ❌ | Not Android |
 
-**Tried it on your TV?** Please [file a compatibility report](https://github.com/OWNER/REPO/issues/new?template=tv_compatibility.yml) — it takes one minute and helps everyone.
+**Tried it on your TV?** Please [file a compatibility report](https://github.com/Err0r404NotFound/devterm/issues/new?template=tv_compatibility.yml) — it takes one minute and helps everyone.
 
 ### Why `minSdk 21`?
 
@@ -262,7 +262,7 @@ Check <code>adb shell settings get secure screensaver_components</code>, and mak
 - [ ] Per-mode settings (minimap on/off, bars count…)
 - [ ] F-Droid / IzzyOnDroid listing
 
-Have an idea? [Open a feature request](https://github.com/OWNER/REPO/issues/new?template=feature_request.yml).
+Have an idea? [Open a feature request](https://github.com/Err0r404NotFound/devterm/issues/new?template=feature_request.yml).
 
 ## 🤝 Contributing
 

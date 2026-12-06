@@ -3,18 +3,18 @@
 <img src="docs/banner.png" alt="DevTerm: protector de pantalla estilo hacker para Android TV y Google TV" width="100%">
 
 <p>
-  <a href="https://github.com/OWNER/REPO/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build"></a>
-  <a href="https://github.com/OWNER/REPO/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/OWNER/REPO?style=for-the-badge&logo=android&logoColor=white&color=3fb950"></a>
+  <a href="https://github.com/Err0r404NotFound/devterm/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/Err0r404NotFound/devterm/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build"></a>
+  <a href="https://github.com/Err0r404NotFound/devterm/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Err0r404NotFound/devterm?style=for-the-badge&logo=android&logoColor=white&color=3fb950"></a>
   <img alt="minSdk 21" src="https://img.shields.io/badge/minSdk-21%20(Android%205.0)-58a6ff?style=for-the-badge&logo=androidstudio&logoColor=white">
   <img alt="Tamaño del APK" src="https://img.shields.io/badge/APK-~64%20KB-d2a8ff?style=for-the-badge">
-  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/github/license/OWNER/REPO?style=for-the-badge&color=ff7b72"></a>
+  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/github/license/Err0r404NotFound/devterm?style=for-the-badge&color=ff7b72"></a>
 </p>
 
 **Convierte tu TV en reposo en la estación de batalla de un programador.**<br>
 Código que se escribe solo, un editor estilo VS Code, un **chat con IA al estilo Claude** en vivo, un visualizador de música con los colores de la carátula, lluvia de código y un monitor tipo htop,<br>
 en un APK de unos 64 KB, **sin permiso de internet** y pensado para TVs económicas de 1 a 2 GB de RAM.
 
-[**⬇ Descargar APK**](https://github.com/OWNER/REPO/releases/latest) ·
+[**⬇ Descargar APK**](https://github.com/Err0r404NotFound/devterm/releases/latest) ·
 [Instalar](#-instalación) ·
 [Personalizar](#-personalización) ·
 [Crear escenas](docs/SCENES.md) ·
@@ -76,7 +76,7 @@ en un APK de unos 64 KB, **sin permiso de internet** y pensado para TVs económi
 
 ### Opción A: APK desde Releases (la más fácil)
 
-1. Descarga `devterm-vX.Y.Z.apk` desde [**Releases**](https://github.com/OWNER/REPO/releases/latest).
+1. Descarga `devterm-vX.Y.Z.apk` desde [**Releases**](https://github.com/Err0r404NotFound/devterm/releases/latest).
 2. Pásalo a la TV (memoria USB o apps como *Send Files to TV* o *Downloader*) e instálalo.
    Quizá tengas que permitir *Instalar apps desconocidas* para tu explorador de archivos.
 3. Abre **DevTerm** desde la fila de apps y elige **Elegir como protector de pantalla**.
@@ -144,7 +144,7 @@ adb uninstall io.github.devterm
 Requisitos: **JDK 17** y el **Android SDK** (plataforma 35).
 
 ```bash
-git clone https://github.com/OWNER/REPO.git && cd REPO
+git clone https://github.com/Err0r404NotFound/devterm.git && cd devterm
 ./gradlew assembleRelease        # → app/build/outputs/apk/release/devterm-1.0.0-release.apk
 ```
 
@@ -219,7 +219,7 @@ DevTerm es un [`DreamService`](https://developer.android.com/reference/android/s
 | **Amazon Fire TV** | ⚪ Sin probar | Fire OS reemplaza el sistema de protectores; es poco probable que funcione |
 | Samsung (Tizen), LG (webOS), Roku | ❌ | No son Android |
 
-**¿Lo probaste en tu TV?** [Envía un reporte de compatibilidad](https://github.com/OWNER/REPO/issues/new?template=tv_compatibility.yml). Toma un minuto y ayuda a todos.
+**¿Lo probaste en tu TV?** [Envía un reporte de compatibilidad](https://github.com/Err0r404NotFound/devterm/issues/new?template=tv_compatibility.yml). Toma un minuto y ayuda a todos.
 
 ### ¿Por qué `minSdk 21`?
 
@@ -266,7 +266,7 @@ Revisa <code>adb shell settings get secure screensaver_components</code> y que l
 - [ ] Ajustes por modo (minimapa sí o no, número de barras…)
 - [ ] Publicación en F-Droid / IzzyOnDroid
 
-¿Tienes una idea? [Abre una propuesta](https://github.com/OWNER/REPO/issues/new?template=feature_request.yml).
+¿Tienes una idea? [Abre una propuesta](https://github.com/Err0r404NotFound/devterm/issues/new?template=feature_request.yml).
 
 ## 🤝 Contribuir
 

@@ -27,7 +27,7 @@ DevTerm runs on cheap TVs with 1–2 GB of RAM, so a few rules are non-negotiabl
 Requirements: **JDK 17** and the **Android SDK** (platform 35, build-tools 35). Android Studio is optional.
 
 ```bash
-git clone https://github.com/OWNER/REPO.git && cd REPO
+git clone https://github.com/Err0r404NotFound/devterm.git && cd devterm
 ./gradlew assembleDebug                  # build
 ./gradlew lintDebug testDebugUnitTest    # what CI runs
 adb install -r app/build/outputs/apk/debug/devterm-*-debug.apk
