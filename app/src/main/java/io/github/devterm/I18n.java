@@ -36,6 +36,21 @@ public final class I18n {
         t("chat.thinking", "Pensando", "Thinking");
         t("chat.copy", "Copiar", "Copy");
         t("chat.disclaimer", "Simulación offline · sin internet", "Offline simulation · no internet");
+        t("mode.messages", "Mensajes", "Messages");
+        t("mode.clock", "Reloj minimalista", "Minimal clock");
+        t("crt", "Efecto CRT (monitor retro)", "CRT effect (retro monitor)");
+        t("messages", "Mis mensajes", "My messages");
+        t("messagesHint", "Una frase por línea. También puedes copiar messages.txt a la carpeta de la app.",
+                "One phrase per line. You can also copy messages.txt to the app folder.");
+        t("msg.default", "Ejemplos", "Examples");
+        t("msg.count", "frases", "phrases");
+        t("msg.file", "mensajes.txt", "messages.txt");
+        t("msg.defaults", "Hola, bienvenido a casa\nHoy es un buen día para crear algo\nRecuerda tomar agua\n"
+                + "El café no se va a tomar solo\nTodo bug tiene solución, menos los lunes\n"
+                + "Escribe tus frases en Ajustes → Mis mensajes",
+                "Hi, welcome home\nToday is a good day to build something\nRemember to drink water\n"
+                + "The coffee won't drink itself\nEvery bug has a fix, except Mondays\n"
+                + "Write your own phrases in Settings → My messages");
         t("mode.matrix", "Lluvia de código", "Code rain");
         t("mode.htop", "Monitor (htop)", "Monitor (htop)");
         t("mode.random", "Aleatorio (rota cada 10 min)", "Random (rotates every 10 min)");

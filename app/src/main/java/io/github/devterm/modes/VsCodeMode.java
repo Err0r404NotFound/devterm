@@ -288,7 +288,7 @@ public final class VsCodeMode extends Mode {
         float s = v.s; Theme th = v.theme;
         float r = 12 * s;
         v.fill.setColor(th.acc);
-        c.drawRoundRect(new RectF(L, top, R, B), r, r, v.fill);
+        c.drawRoundRect(v.rect(L, top, R, B), r, r, v.fill);
         c.drawRect(L, top, R, top + r, v.fill);
         int fg = luminance(th.acc) > 0.55f ? 0xFF101010 : 0xFFFFFFFF;
         v.sans.setTextSize(16 * s); v.sans.setColor(fg); v.sans.setTextAlign(Paint.Align.LEFT);

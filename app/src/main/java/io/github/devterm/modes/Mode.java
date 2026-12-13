@@ -114,9 +114,9 @@ public abstract class Mode {
                 v.mono.setColor(th.txt); c.drawText(r.text, x, y, v.mono);
                 float bx = x + v.mono.measureText(r.text) + cw * 2, bw = cw * 22, hh = v.mono.getTextSize();
                 v.fill.setColor(Theme.mix(th.win, th.border, 0.6f));
-                c.drawRoundRect(new RectF(bx, y - hh * 0.66f, bx + bw, y + hh * 0.08f), 4 * v.s, 4 * v.s, v.fill);
+                c.drawRoundRect(v.rect(bx, y - hh * 0.66f, bx + bw, y + hh * 0.08f), 4 * v.s, 4 * v.s, v.fill);
                 v.fill.setColor(pct >= 1f ? th.ok : th.acc);
-                c.drawRoundRect(new RectF(bx, y - hh * 0.66f, bx + bw * pct, y + hh * 0.08f), 4 * v.s, 4 * v.s, v.fill);
+                c.drawRoundRect(v.rect(bx, y - hh * 0.66f, bx + bw * pct, y + hh * 0.08f), 4 * v.s, 4 * v.s, v.fill);
                 v.mono.setColor(pct >= 1f ? th.ok : th.dim);
                 String p = String.format(Locale.US, "%3d%%", (int) (pct * 100));
                 c.drawText(p, bx + bw + cw, y, v.mono);

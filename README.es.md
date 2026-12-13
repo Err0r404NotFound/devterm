@@ -11,7 +11,7 @@
 </p>
 
 **Convierte tu TV en reposo en la estación de batalla de un programador.**<br>
-Código que se escribe solo, un editor estilo VS Code, un **chat con IA** en vivo, un visualizador de música con los colores de la carátula, lluvia de código y un monitor tipo htop,<br>
+Código que se escribe solo, un editor estilo VS Code, un **chat con IA** en vivo, un visualizador de música con los colores de la carátula, lluvia de código, un monitor tipo htop, tus propios mensajes y un reloj tranquilo,<br>
 en un APK de unos 64 KB, **sin permiso de internet** y pensado para TVs económicas de 1 a 2 GB de RAM.
 
 [**⬇ Descargar APK**](https://github.com/Err0r404NotFound/devterm/releases/latest) ·
@@ -29,8 +29,9 @@ en un APK de unos 64 KB, **sin permiso de internet** y pensado para TVs económi
 ## ✨ Funciones
 
 - 🤖 **Modo chat con IA**: una conversación con un asistente de IA ficticio se escribe en tu TV, con "pensando", herramientas y bloques de código (offline y guionizada)
-- 🖥️ **6 modos** más uno *Aleatorio* que rota cada 10 minutos
-- 🎨 **6 temas**: GitHub Dark, **Ember**, Dracula, Monokai, Nord y CMD clásico
+- 🖥️ **8 modos** más uno *Aleatorio* que rota cada 10 minutos
+- 💬 **Modo Mensajes**: tus propias frases escritas en letras grandes, como una bienvenida, recordatorios o citas
+- 🎨 **8 temas**: GitHub Dark, **Ember**, Dracula, Monokai, Nord, los retro **Phosphor** y **Amber**, y CMD clásico, más un **efecto CRT** opcional
 - 🎵 **Reproduciendo ahora** de Spotify, YouTube Music, Deezer, Tidal… con colores sacados de la carátula
 - 🎮 **Ajustes en la TV**, 100 % con el control remoto (D-pad) y con **vista previa en vivo**
 - 🧩 **Escenas en JSON**: agrega las tuyas sin recompilar ([guía](docs/SCENES.md))
@@ -50,6 +51,10 @@ en un APK de unos 64 KB, **sin permiso de internet** y pensado para TVs económi
 | ![Visualizador de música](docs/screenshots/mode-music.png) | ![Lluvia de código](docs/screenshots/mode-matrix.png) |
 | **Monitor (estilo htop)** | **Ajustes con vista previa** |
 | ![Monitor](docs/screenshots/mode-htop.png) | ![Ajustes](docs/screenshots/settings.png) |
+| **Mensajes** | **Reloj minimalista** |
+| ![Modo Mensajes](docs/screenshots/mode-messages-es.png) | ![Reloj minimalista](docs/screenshots/mode-clock.png) |
+| **Phosphor con efecto CRT** | **Amber con efecto CRT** |
+| ![Tema Phosphor con efecto CRT](docs/screenshots/crt-phosphor.png) | ![Tema Amber con efecto CRT](docs/screenshots/crt-amber.png) |
 
 <details>
 <summary><b>🎨 Todos los temas</b> (clic para ver)</summary>
@@ -61,6 +66,8 @@ en un APK de unos 64 KB, **sin permiso de internet** y pensado para TVs económi
 | **Dracula** | ![](docs/screenshots/theme-dracula-terminal.png) | ![](docs/screenshots/theme-dracula-vscode.png) |
 | **Monokai** | ![](docs/screenshots/theme-monokai-terminal.png) | ![](docs/screenshots/theme-monokai-vscode.png) |
 | **Nord** | ![](docs/screenshots/theme-nord-terminal.png) | ![](docs/screenshots/theme-nord-vscode.png) |
+| **Phosphor** | ![](docs/screenshots/theme-phosphor-terminal.png) | ![](docs/screenshots/theme-phosphor-vscode.png) |
+| **Amber** | ![](docs/screenshots/theme-amber-terminal.png) | ![](docs/screenshots/theme-amber-vscode.png) |
 | **CMD** | ![](docs/screenshots/theme-cmd-terminal.png) | ![](docs/screenshots/theme-cmd-vscode.png) |
 
 **En español con reloj de 12 h:**
@@ -156,8 +163,10 @@ Abre **DevTerm** desde la fila de apps (o *Protector de pantalla → DevTerm →
 
 | Ajuste | Opciones |
 |---|---|
-| **Modo** | Terminal · Editor (VS Code) · Visualizador de música · Chat con IA · Lluvia de código · Monitor (htop) · Aleatorio |
-| **Tema de color** | GitHub Dark · Ember · Dracula · Monokai · Nord · CMD |
+| **Modo** | Terminal · Editor (VS Code) · Visualizador de música · Chat con IA · Lluvia de código · Monitor (htop) · Mensajes · Reloj minimalista · Aleatorio |
+| **Tema de color** | GitHub Dark · Ember · Dracula · Monokai · Nord · Phosphor · Amber · CMD |
+| **Efecto CRT** | Sí · No (líneas de barrido y viñeta) |
+| **Mis mensajes** | Una frase por línea, las muestra el modo Mensajes |
 | **Velocidad de escritura** | Lenta · Normal · Rápida · Turbo |
 | **Tamaño de fuente** | Pequeña · Mediana · Grande · Muy grande |
 | **Reloj** | 24 h · 12 h |
@@ -172,6 +181,16 @@ También puedes sobrescribir cualquier ajuste para una vista previa puntual, alg
 adb shell am start -n io.github.devterm/.PreviewActivity \
   --es mode vscode --es theme dracula --es speed fast --es lang es --ez clock24 false --ez demo true
 ```
+
+### Tus propios mensajes
+
+Escríbelos en la TV en *Ajustes → Mis mensajes* (una frase por línea), o escríbelos en el computador y súbelos:
+
+```bash
+adb push messages.txt /sdcard/Android/data/io.github.devterm/files/messages.txt
+```
+
+Las líneas que empiezan con `#` se ignoran. Las dos fuentes se combinan.
 
 ## 🎬 Crea tus propias escenas
 
@@ -255,7 +274,8 @@ Revisa <code>adb shell settings get secure screensaver_components</code> y que l
 
 ## 🗺️ Roadmap
 
-- [ ] **Modo Mensajes**: escribe tus propias líneas (frases, recordatorios, saludos de cumpleaños) en la consola
+- [x] **Modo Mensajes**: tus propias líneas (frases, recordatorios, saludos de cumpleaños), *1.1*
+- [x] Reloj minimalista, temas retro Phosphor y Amber, y efecto CRT, *1.1*
 - [ ] **Temas propios en JSON** y color de acento a elección
 - [ ] Mostrar u ocultar cada elemento (reloj, fecha, uptime, tarjeta de música)
 - [ ] Paquetes de escenas temáticas sin código: hacker de película, centro de control, servidor de juegos…

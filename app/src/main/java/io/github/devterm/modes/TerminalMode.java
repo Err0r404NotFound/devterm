@@ -40,7 +40,7 @@ public final class TerminalMode extends Mode {
         float s = v.s;
         v.sans.setTextAlign(Paint.Align.LEFT); v.sans.setTextSize(19 * s);
         float tw = Math.max(110 * s, v.sans.measureText(name) + 36 * s);
-        if (active) { v.fill.setColor(v.theme.win); c.drawRoundRect(new RectF(x, T + 8 * s, x + tw, T + tb + 6 * s), 8 * s, 8 * s, v.fill); }
+        if (active) { v.fill.setColor(v.theme.win); c.drawRoundRect(v.rect(x, T + 8 * s, x + tw, T + tb + 6 * s), 8 * s, 8 * s, v.fill); }
         v.sans.setColor(active ? v.theme.bright : v.theme.dim);
         c.drawText(name, x + 18 * s, T + tb / 2 + 7 * s, v.sans);
     }

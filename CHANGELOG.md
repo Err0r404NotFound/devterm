@@ -5,6 +5,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-13
+
+### Added
+- **Messages mode**: types your own phrases in big letters (a welcome note, reminders, quotes). Edit them on the TV in *Settings → My messages*, or push `messages.txt` with ADB.
+- **Minimal clock mode**: big time, date, a seconds line and what's playing; the whole block drifts slowly (OLED-friendly).
+- **CRT effect**: optional scanlines and vignette for a retro monitor look.
+- **Phosphor** (green) and **Amber** retro themes — eight themes in total.
+- The music visualizer shows the real position and length of the track when the app reports them.
+
+### Changed
+- Smoother on low-end TVs: no shaders, rects, paths or date formatters are created per frame anymore.
+
+### Fixed
+- A failing mode (for example a broken custom scene) no longer crashes the screensaver: DevTerm logs it and falls back to the terminal.
+
 ## [1.0.1] — 2026-12-06
 
 ### Changed

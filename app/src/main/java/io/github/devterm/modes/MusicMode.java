@@ -19,6 +19,12 @@ public final class MusicMode extends Mode {
     private final float[] level = new float[BARS], peak = new float[BARS];
     private final float[] phase = new float[BARS];
     private float beat;
+    /** Shaders are rebuilt only when size or colours change, not every frame. */
+    private Shader bgShade, glowShade, barShade;
+    private String shadeKey = "";
+    private RadialGradient artGlow;
+    private float artGlowR;
+    private final android.graphics.Matrix glowM = new android.graphics.Matrix();
 
     public MusicMode(DreamView v) {
         super(v);
@@ -56,9 +62,17 @@ public final class MusicMode extends Mode {
         int deep = np.title != null ? np.deep : th.bg;
 
         // background: deep tone from the cover fading to the theme background, plus a soft glow
-        v.fill.setShader(new LinearGradient(0, 0, 0, h, deep, th.bg, Shader.TileMode.CLAMP));
+        String key = w + "x" + h + ":" + deep + ":" + accent + ":" + th.bg;
+        if (!key.equals(shadeKey)) {
+            shadeKey = key; artGlow = null;
+            bgShade = new LinearGradient(0, 0, 0, h, deep, th.bg, Shader.TileMode.CLAMP);
+            glowShade = new RadialGradient(w * 0.28f, h * 0.42f, 700 * s, Theme.alpha(accent, 60), 0, Shader.TileMode.CLAMP);
+            float base = h - 110 * s, maxH = 280 * s;
+            barShade = new LinearGradient(0, base - maxH, 0, base, Theme.mix(accent, 0xFFFFFFFF, 0.35f), Theme.alpha(accent, 200), Shader.TileMode.CLAMP);
+        }
+        v.fill.setShader(bgShade);
         c.drawRect(-20 * s, -20 * s, w + 20 * s, h + 20 * s, v.fill);
-        v.fill.setShader(new RadialGradient(w * 0.28f, h * 0.42f, 700 * s, Theme.alpha(accent, 60), 0, Shader.TileMode.CLAMP));
+        v.fill.setShader(glowShade);
         c.drawRect(0, 0, w, h, v.fill);
         v.fill.setShader(null);
 
@@ -74,7 +88,13 @@ public final class MusicMode extends Mode {
         // slow orbit of the cover keeps pixels moving (burn-in) without looking jittery
         double a = v.tick * 0.004;
         float art = 470 * s, ax = 170 * s + (float) Math.cos(a) * 10 * s, ay = 150 * s + (float) Math.sin(a) * 8 * s;
-        v.fill.setShader(new RadialGradient(ax + art / 2, ay + art / 2, art * 0.85f, Theme.alpha(accent, 110), 0, Shader.TileMode.CLAMP));
+        // glow built once around the origin and moved with a matrix, so the orbit costs no allocation
+        if (artGlow == null || artGlowR != art) {
+            artGlowR = art;
+            artGlow = new RadialGradient(0, 0, art * 0.85f, Theme.alpha(accent, 110), 0, Shader.TileMode.CLAMP);
+        }
+        glowM.setTranslate(ax + art / 2, ay + art / 2); artGlow.setLocalMatrix(glowM);
+        v.fill.setShader(artGlow);
         c.drawCircle(ax + art / 2, ay + art / 2, art * 0.85f, v.fill);
         v.fill.setShader(null);
         v.drawArt(c, ax, ay, art, 22 * s);
@@ -86,14 +106,21 @@ public final class MusicMode extends Mode {
         c.drawText(DreamView.ellipsize(v.bold, np.title, maxW), tx, ay + 245 * s, v.bold);
         v.sans.setTextAlign(Paint.Align.LEFT); v.sans.setTextSize(40 * s); v.sans.setColor(Theme.mix(th.bright, th.dim, 0.4f));
         c.drawText(DreamView.ellipsize(v.sans, np.artist, maxW), tx, ay + 305 * s, v.sans);
-        // fake waveform "progress" line, purely decorative
+        // real position when the app reports it; otherwise a slow decorative sweep
         float py = ay + 370 * s, pw = Math.min(maxW, 760 * s);
-        float prog = (v.tick % 3600) / 3600f;
-        v.fill.setColor(Theme.alpha(th.bright, 40)); c.drawRoundRect(new RectF(tx, py, tx + pw, py + 6 * s), 3 * s, 3 * s, v.fill);
-        v.fill.setColor(accent); c.drawRoundRect(new RectF(tx, py, tx + pw * prog, py + 6 * s), 3 * s, 3 * s, v.fill);
+        long dur = np.duration, pos = np.positionNow();
+        float prog = dur > 0 ? pos / (float) dur : (v.tick % 3600) / 3600f;
+        v.fill.setColor(Theme.alpha(th.bright, 40)); c.drawRoundRect(v.rect(tx, py, tx + pw, py + 6 * s), 3 * s, 3 * s, v.fill);
+        v.fill.setColor(accent); c.drawRoundRect(v.rect(tx, py, tx + pw * prog, py + 6 * s), 3 * s, 3 * s, v.fill);
         c.drawCircle(tx + pw * prog, py + 3 * s, 9 * s, v.fill);
         v.mono.setColor(th.dim); v.mono.setTextSize(20 * s);
-        c.drawText("$ now-playing --visualize --bars " + BARS, tx, py + 56 * s, v.mono);
+        if (dur > 0) {
+            c.drawText(NowPlaying.mmss(pos), tx, py + 40 * s, v.mono);
+            v.mono.setTextAlign(Paint.Align.RIGHT);
+            c.drawText(NowPlaying.mmss(dur), tx + pw, py + 40 * s, v.mono);
+            v.mono.setTextAlign(Paint.Align.LEFT);
+        }
+        c.drawText("$ now-playing --visualize --bars " + BARS, tx, py + (dur > 0 ? 86 : 56) * s, v.mono);
 
         spectrum(c, w, h, accent);
     }
@@ -113,12 +140,11 @@ public final class MusicMode extends Mode {
         float s = v.s;
         float left = 120 * s, right = w - 120 * s, base = h - 110 * s, maxH = 280 * s;
         float slot = (right - left) / BARS, bw = slot * 0.62f;
-        int top = Theme.mix(accent, 0xFFFFFFFF, 0.35f);
-        v.fill.setShader(new LinearGradient(0, base - maxH, 0, base, top, Theme.alpha(accent, 200), Shader.TileMode.CLAMP));
+        v.fill.setShader(barShade);
         for (int i = 0; i < BARS; i++) {
             float x = left + i * slot + (slot - bw) / 2;
             float bh = Math.max(4 * s, level[i] * maxH);
-            c.drawRoundRect(new RectF(x, base - bh, x + bw, base), bw / 2, bw / 2, v.fill);
+            c.drawRoundRect(v.rect(x, base - bh, x + bw, base), bw / 2, bw / 2, v.fill);
         }
         v.fill.setShader(null);
         // reflection + peaks

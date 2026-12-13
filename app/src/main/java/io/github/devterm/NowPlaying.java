@@ -24,6 +24,10 @@ public final class NowPlaying {
     public String title, artist, app;
     public Bitmap art;
     public boolean playing, permission = true;
+    /** Track length and last reported position in ms (0 when the app doesn't report them). */
+    public long duration, position;
+    private long posAt;
+    private float speed = 1f;
     /** Colours sampled from the cover: a vivid accent and a deep background tone. */
     public int vibrant = 0xFF1DB954, deep = 0xFF0B1A12;
 
@@ -77,6 +81,20 @@ public final class NowPlaying {
         for (int x = 0; x <= 256; x += 32) c.drawLine(128, 170, x * 2 - 128, 256, p);
         for (int y = 180; y < 256; y += 14) c.drawLine(0, y, 256, y, p);
         art = b; sample();
+        duration = 214_000; position = 83_000; posAt = android.os.SystemClock.elapsedRealtime();
+    }
+
+    /** Current playback position, extrapolated from the last update (apps only report it on changes). */
+    public long positionNow() {
+        if (duration <= 0) return 0;
+        long p = position + (playing ? (long) ((android.os.SystemClock.elapsedRealtime() - posAt) * speed) : 0);
+        if (demo) p %= duration;
+        return Math.max(0, Math.min(duration, p));
+    }
+
+    public static String mmss(long ms) {
+        long sec = ms / 1000;
+        return (sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + (sec % 60);
     }
 
     private void refresh() {
@@ -96,10 +114,15 @@ public final class NowPlaying {
     }
 
     private void read() {
-        if (ctl == null) { title = null; art = null; playing = false; return; }
+        if (ctl == null) { title = null; art = null; playing = false; duration = 0; return; }
         MediaMetadata m = ctl.getMetadata();
         PlaybackState s = ctl.getPlaybackState();
         playing = s != null && s.getState() == PlaybackState.STATE_PLAYING;
+        duration = m == null ? 0 : Math.max(0, m.getLong(MediaMetadata.METADATA_KEY_DURATION));
+        if (s != null && s.getPosition() >= 0) {
+            position = s.getPosition(); speed = s.getPlaybackSpeed() > 0 ? s.getPlaybackSpeed() : 1f;
+            posAt = s.getLastPositionUpdateTime() > 0 ? s.getLastPositionUpdateTime() : android.os.SystemClock.elapsedRealtime();
+        } else { position = 0; posAt = android.os.SystemClock.elapsedRealtime(); }
         title = m == null ? null : m.getString(MediaMetadata.METADATA_KEY_TITLE);
         artist = m == null ? null : m.getString(MediaMetadata.METADATA_KEY_ARTIST);
         Bitmap b = m == null ? null : m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);

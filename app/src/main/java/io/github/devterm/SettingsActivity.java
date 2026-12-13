@@ -90,6 +90,12 @@ public class SettingsActivity extends Activity {
         choice("theme", Prefs.THEMES, () -> p.theme, v -> { p.theme = v; rebuildLater(); }, null);
         choice("speed", Prefs.SPEEDS, () -> p.speed, v -> p.speed = v, "speed.");
         choice("font", Prefs.FONTS, () -> p.font, v -> p.font = v, "font.");
+        row(I18n.get(p, "crt"), () -> I18n.get(p, p.crt ? "on" : "off"), d -> p.crt = !p.crt, null);
+        row(I18n.get(p, "messages"), () -> {
+            int n = 0;
+            for (String l : p.messages.split("\n")) if (!l.trim().isEmpty()) n++;
+            return n == 0 ? I18n.get(p, "msg.default") : n + " " + I18n.get(p, "msg.count");
+        }, null, this::editMessages);
         section("sec.clock");
         row(I18n.get(p, "clock"), () -> p.clock24 ? "24 h" : "12 h", d -> p.clock24 = !p.clock24, null);
         row(I18n.get(p, "music"), () -> I18n.get(p, p.music ? "on" : "off"), d -> p.music = !p.music, null);
@@ -210,6 +216,32 @@ public class SettingsActivity extends Activity {
                 .setNegativeButton(android.R.string.cancel, null).show();
     }
 
+    /** Multi-line editor for Messages mode: one phrase per line, saved trimmed (max 30 × 160 chars). */
+    private void editMessages() {
+        EditText e = new EditText(this);
+        e.setText(p.messages);
+        e.setHint(I18n.get(p, "msg.defaults"));
+        e.setSingleLine(false);
+        e.setMinLines(4); e.setMaxLines(10);
+        e.setGravity(Gravity.TOP | Gravity.START);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle(I18n.get(p, "messages")).setMessage(I18n.get(p, "messagesHint")).setView(e)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    StringBuilder sb = new StringBuilder();
+                    int n = 0;
+                    for (String l : e.getText().toString().split("\n")) {
+                        l = l.trim();
+                        if (l.isEmpty() || n >= 30) continue;
+                        sb.append(l.length() > 160 ? l.substring(0, 160) : l).append('\n'); n++;
+                    }
+                    p.messages = sb.toString().trim();
+                    if (n > 0) p.mode = "messages";
+                    changed();
+                })
+                .setNegativeButton(android.R.string.cancel, null).show();
+    }
+
     private void open(String action, String adb) {
         try { startActivity(new Intent(action)); }
         catch (ActivityNotFoundException | SecurityException e) {
@@ -228,6 +260,7 @@ public class SettingsActivity extends Activity {
         Prefs c = new Prefs();
         c.mode = src.mode; c.theme = src.theme; c.speed = src.speed; c.font = src.font; c.lang = src.lang;
         c.user = src.user; c.host = src.host; c.clock24 = src.clock24; c.music = src.music; c.demo = src.demo;
+        c.crt = src.crt; c.messages = src.messages;
         c.disabledScenes = new java.util.HashSet<>(src.disabledScenes);
         return c;
     }

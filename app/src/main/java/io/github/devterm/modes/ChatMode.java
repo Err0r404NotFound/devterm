@@ -206,7 +206,7 @@ public final class ChatMode extends Mode {
         for (Chat ch : chats) {
             if (y > h - 140 * s) break;
             boolean active = ch == chat;
-            if (active) { v.fill.setColor(th.bar); c.drawRoundRect(new RectF(20 * s, y - 30 * s, sideW - 20 * s, y + 14 * s), 10 * s, 10 * s, v.fill); }
+            if (active) { v.fill.setColor(th.bar); c.drawRoundRect(v.rect(20 * s, y - 30 * s, sideW - 20 * s, y + 14 * s), 10 * s, 10 * s, v.fill); }
             v.sans.setColor(active ? th.bright : Theme.mix(th.txt, th.dim, 0.35f));
             c.drawText(DreamView.ellipsize(v.sans, ch.title, sideW - 72 * s), 36 * s, y, v.sans);
             y += 50 * s;
@@ -384,7 +384,7 @@ public final class ChatMode extends Mode {
                 if (b.live) { // spinner
                     v.stroke(th.acc, 2.6f * s);
                     float a = (v.tick * 30) % 360;
-                    c.drawArc(new RectF(cx - 9 * s, cy - 9 * s, cx + 9 * s, cy + 9 * s), a, 260, false, v.fill);
+                    c.drawArc(v.rect(cx - 9 * s, cy - 9 * s, cx + 9 * s, cy + 9 * s), a, 260, false, v.fill);
                     v.fill.setStyle(Paint.Style.FILL);
                 } else {
                     v.stroke(th.ok, 2.8f * s);

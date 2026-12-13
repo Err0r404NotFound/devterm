@@ -9,15 +9,17 @@ import java.util.Set;
 
 /** All user settings. Stored in SharedPreferences; a preview can override them through Intent extras. */
 public final class Prefs {
-    public static final String[] MODES = {"terminal", "vscode", "music", "chat", "matrix", "htop", "random"};
-    public static final String[] THEMES = {"github", "ember", "dracula", "monokai", "nord", "cmd"};
+    public static final String[] MODES = {"terminal", "vscode", "music", "chat", "matrix", "htop", "messages", "clock", "random"};
+    public static final String[] THEMES = {"github", "ember", "dracula", "monokai", "nord", "phosphor", "amber", "cmd"};
     public static final String[] SPEEDS = {"slow", "normal", "fast", "turbo"};
     public static final String[] FONTS = {"s", "m", "l", "xl"};
     public static final String[] LANGS = {"auto", "es", "en"};
 
     public String mode = "terminal", theme = "github", speed = "normal", font = "m", lang = "auto";
     public String user = "dev", host = "android-tv";
-    public boolean clock24 = true, music = true, demo = false;
+    public boolean clock24 = true, music = true, demo = false, crt = false;
+    /** Messages mode text, one phrase per line (empty = built-in examples). */
+    public String messages = "";
     public Set<String> disabledScenes = new HashSet<>();
 
     private static final String FILE = "devterm";
@@ -34,6 +36,8 @@ public final class Prefs {
         p.host = sp.getString("host", p.host);
         p.clock24 = sp.getBoolean("clock24", p.clock24);
         p.music = sp.getBoolean("music", p.music);
+        p.crt = sp.getBoolean("crt", p.crt);
+        p.messages = sp.getString("messages", p.messages);
         p.disabledScenes = new HashSet<>(sp.getStringSet("disabledScenes", new HashSet<String>()));
         return p;
     }
@@ -43,6 +47,7 @@ public final class Prefs {
                 .putString("mode", mode).putString("theme", theme).putString("speed", speed)
                 .putString("font", font).putString("lang", lang).putString("user", user)
                 .putString("host", host).putBoolean("clock24", clock24).putBoolean("music", music)
+                .putBoolean("crt", crt).putString("messages", messages)
                 .putStringSet("disabledScenes", new HashSet<>(disabledScenes)).apply();
     }
 
@@ -57,6 +62,8 @@ public final class Prefs {
         if (i.hasExtra("user")) user = i.getStringExtra("user");
         if (i.hasExtra("host")) host = i.getStringExtra("host");
         if (i.hasExtra("clock24")) clock24 = i.getBooleanExtra("clock24", clock24);
+        if (i.hasExtra("crt")) crt = i.getBooleanExtra("crt", crt);
+        if (i.hasExtra("messages")) messages = i.getStringExtra("messages").replace("|", "\n");
         demo = i.getBooleanExtra("demo", demo);
         return this;
     }

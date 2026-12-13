@@ -72,7 +72,7 @@ public final class MatrixMode extends Mode {
     @Override public void draw(Canvas c, int w, int h) {
         ensure(w, h);
         Theme th = v.theme;
-        c.drawBitmap(buf, null, new RectF(0, 0, w, h), v.bmp);
+        c.drawBitmap(buf, null, v.rect(0, 0, w, h), v.bmp);
 
         // clock box
         float s = v.s, bwid = 720 * s, bh = 300 * s, cx = w / 2f, cy = h / 2f;

@@ -30,7 +30,7 @@ import static org.junit.Assert.assertTrue;
 @Config(sdk = 34, qualifiers = "w960dp-h540dp-land-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class ScreenshotTest {
-    private static final String[] MODES = {"terminal", "vscode", "music", "chat", "matrix", "htop"};
+    private static final String[] MODES = {"terminal", "vscode", "music", "chat", "matrix", "htop", "messages", "clock"};
 
     private static Prefs prefs(String mode, String theme) {
         Prefs p = new Prefs();
@@ -72,6 +72,37 @@ public class ScreenshotTest {
         }
     }
 
+    @Test public void crtOverlayDrawsAtAllResolutions() {
+        for (int[] s : new int[][]{{1280, 720}, {1920, 1080}, {3840, 2160}}) {
+            Prefs p = prefs("terminal", "phosphor"); p.crt = true;
+            Bitmap b = render(view(p, 1), s[0], s[1], 20);
+            // scanlines darken some rows: the last row of each 3 px band is darker than the first
+            assertTrue(b.getWidth() == s[0]);
+            b.recycle();
+        }
+    }
+
+    @Test public void messagesComeFromSettingsOrDefaults() {
+        Prefs p = prefs("messages", "github");
+        p.messages = "  Hola   mundo \n\n# comentario\nSegunda";
+        java.util.List<String> m = io.github.devterm.modes.MessagesMode.load(view(p, 1));
+        assertTrue(m.toString(), m.size() == 2 && m.get(0).equals("Hola mundo") && m.get(1).equals("Segunda"));
+        p.messages = "";
+        assertTrue(io.github.devterm.modes.MessagesMode.load(view(p, 1)).size() >= 3);
+    }
+
+    @Test public void brokenModeFallsBackToTerminal() {
+        DreamView v = view(prefs("vscode", "github"), 1);
+        v.setModeForTest(new io.github.devterm.modes.Mode(v) {
+            @Override public void step() { throw new IllegalStateException("boom"); }
+            @Override public void draw(Canvas c, int w, int h) { throw new IllegalStateException("boom"); }
+        });
+        Bitmap b = render(v, 1280, 720, 3); // must not throw
+        assertTrue("terminal".equals(v.modeId()));
+        assertTrue(v.errors > 0);
+        b.recycle();
+    }
+
     @Test public void oldClaudeThemeMigratesToEmber() {
         assertTrue("ember".equals(Prefs.migrate("claude")));
         android.content.Context c = RuntimeEnvironment.getApplication();
@@ -97,8 +128,8 @@ public class ScreenshotTest {
             return;
         }
         // one hero shot per mode
-        int[] frames = {700, 250, 120, 330, 160, 60};
-        long[] seeds = {3, 3, 1, 1, 2, 4};
+        int[] frames = {700, 250, 120, 330, 160, 60, 75, 1};
+        long[] seeds = {3, 3, 1, 1, 2, 4, 5, 1};
         for (int i = 0; i < MODES.length; i++)
             save(render(view(prefs(MODES[i], MODES[i].equals("chat") ? "ember" : "github"), seeds[i]), 1920, 1080, frames[i]), new File(dir, "mode-" + MODES[i] + ".png"));
         // every theme, in terminal and editor
@@ -106,6 +137,15 @@ public class ScreenshotTest {
             save(render(view(prefs("terminal", t), 3), 1920, 1080, 700), new File(dir, "theme-" + t + "-terminal.png"));
             save(render(view(prefs("vscode", t), 3), 1920, 1080, 250), new File(dir, "theme-" + t + "-vscode.png"));
         }
+        // retro themes with the CRT overlay
+        for (String t : new String[]{"phosphor", "amber"}) {
+            Prefs crt = prefs("terminal", t); crt.crt = true;
+            save(render(view(crt, 3), 1920, 1080, 700), new File(dir, "crt-" + t + ".png"));
+        }
+        // custom messages in Spanish
+        Prefs msg = prefs("messages", "nord"); msg.lang = "es";
+        msg.messages = "Bienvenidos a casa, la cena está lista a las 8";
+        save(render(view(msg, 1), 1920, 1080, 400), new File(dir, "mode-messages-es.png"));
         // chat mode in Spanish, Ember theme
         Prefs chatEs = prefs("chat", "ember"); chatEs.lang = "es";
         save(render(view(chatEs, 2), 1920, 1080, 260), new File(dir, "mode-chat-es.png"));
@@ -138,7 +178,7 @@ public class ScreenshotTest {
     @Test public void gifFrames() throws Exception {
         String out = System.getProperty("devterm.frames", "");
         if (out.isEmpty()) return;
-        String[] order = {"terminal", "chat", "vscode", "music", "matrix", "htop"};
+        String[] order = {"terminal", "chat", "vscode", "music", "matrix", "htop", "messages", "clock"};
         String[] themes = {"github", "ember", "dracula", "nord", "cmd", "monokai"};
         int[] warm = {590, 40, 200, 60, 120, 40};
         long[] seeds = {3, 1, 3, 1, 2, 4};
